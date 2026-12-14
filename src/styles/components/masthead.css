@@ -197,6 +197,11 @@ html:has(#site-nav:popover-open) { overflow: hidden; }
     & svg { rotate: -20deg; }
   }
   &[hidden] { display: none; }
+  /* On touch screens a 44px tap target (Apple's recommended size); the negative margin keeps the bar's height. */
+  @media (pointer: coarse) {
+    min-block-size: 44px;
+    margin-block: -10px;
+  }
 }
 
 .theme-toggle__to-light,

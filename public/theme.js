@@ -1,11 +1,14 @@
-// Theme switch. Light is the default; the reader's choice is kept in localStorage.
+// Theme switch. The reader's choice, kept in localStorage, wins; without one the page follows the
+// system's light or dark setting, also when it changes while the page is open.
 // Loaded as a blocking classic script in <head> so the saved theme applies before first paint.
 (() => {
   const KEY = 'theme';
   const COLORS = { light: '#FBFBF8', dark: '#2A2421' }; // match the page background in each theme
   const root = document.documentElement;
 
+  const system = matchMedia('(prefers-color-scheme: dark)');
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const current = () => read() ?? (system.matches ? 'dark' : 'light');
   const apply = (theme) => {
     const dark = theme === 'dark';
     if (dark) root.dataset.theme = 'dark';
@@ -13,12 +16,13 @@
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? COLORS.dark : COLORS.light);
   };
 
-  apply(read());
+  apply(current());
+  system.addEventListener('change', () => { if (!read()) apply(current()); });
 
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('.theme-toggle');
     if (!button) return;
-    apply(read());
+    apply(current());
     button.hidden = false;
     button.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';

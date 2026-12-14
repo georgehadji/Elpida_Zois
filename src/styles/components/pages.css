@@ -302,6 +302,41 @@
   &:hover::file-selector-button { background: var(--color-text); color: var(--color-surface); }
 }
 
+/* Chosen files: name, size, remove. Rules between rows, like the rest of the page. */
+.contact-form__files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+  border-block-start: var(--ui-rule-strong);
+
+  &[hidden] { display: none; }
+  & li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--space-s);
+    padding-block: .35rem;
+    border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+  & li > span:first-child { overflow-wrap: anywhere; color: var(--color-text); }
+  & li > span:nth-child(2) { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+  & button {
+    min-block-size: 32px;
+    padding-inline: .4rem;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    cursor: pointer;
+
+    &:hover { color: var(--color-text); }
+    @media (pointer: coarse) { min-block-size: 44px; }
+  }
+}
+
 .contact-form__hint {
   margin-block-start: calc(-1 * var(--space-2xs));
   font-size: var(--step--1);
