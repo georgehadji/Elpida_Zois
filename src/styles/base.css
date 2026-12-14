@@ -39,6 +39,9 @@ body {
   &:hover { color: var(--color-accent); }
 }
 
+/* Taps act on the first touch: no double-tap-to-zoom wait on anything a finger can press. */
+:where(a, button, summary, label, input, select, textarea) { touch-action: manipulation; }
+
 :focus-visible {
   outline: 3px solid var(--ui-focus); /* resolves per section: dark bands get the light red */
   outline-offset: 3px;
@@ -54,4 +57,33 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   @view-transition { navigation: none; }
+}
+
+/* Page transitions (cross-document, @view-transition above).
+   The masthead holds still while the page under it cross-fades, and each guide number
+   travels from its row in the home list to the large numeral on the guide page, and back.
+   shortcut: the nth-child rules assume the list is in guide order (index.astro sorts it); add a line per new guide. */
+.masthead { view-transition-name: masthead; }
+.series li:nth-child(1) .n, [data-guide="1"] .article__num { view-transition-name: guide-1; }
+.series li:nth-child(2) .n, [data-guide="2"] .article__num { view-transition-name: guide-2; }
+.series li:nth-child(3) .n, [data-guide="3"] .article__num { view-transition-name: guide-3; }
+.series li:nth-child(4) .n, [data-guide="4"] .article__num { view-transition-name: guide-4; }
+.series li:nth-child(5) .n, [data-guide="5"] .article__num { view-transition-name: guide-5; }
+.series li:nth-child(6) .n, [data-guide="6"] .article__num { view-transition-name: guide-6; }
+.series li:nth-child(7) .n, [data-guide="7"] .article__num { view-transition-name: guide-7; }
+.series li:nth-child(8) .n, [data-guide="8"] .article__num { view-transition-name: guide-8; }
+.series li:nth-child(9) .n, [data-guide="9"] .article__num { view-transition-name: guide-9; }
+.series li:nth-child(10) .n, [data-guide="10"] .article__num { view-transition-name: guide-10; }
+.series li:nth-child(11) .n, [data-guide="11"] .article__num { view-transition-name: guide-11; }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: var(--ease-out); }
+::view-transition-old(root) { animation-duration: .2s; }
+
+/* Theme switch (public/theme.js): the new theme spreads out in a circle from the button.
+   Named elements are flattened into the root snapshot for this transition only. */
+:root.theme-switch * { view-transition-name: none !important; }
+.theme-switch::view-transition-old(root) { animation: none; }
+.theme-switch::view-transition-new(root) { animation: theme-reveal .55s var(--ease-out); }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--switch-x, 100%) var(--switch-y, 0)); }
+  to { clip-path: circle(150vmax at var(--switch-x, 100%) var(--switch-y, 0)); }
 }

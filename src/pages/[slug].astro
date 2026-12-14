@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Compatibility from '../components/Compatibility.astro';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.data.number);
@@ -16,17 +17,17 @@ export async function getStaticPaths() {
 }
 
 const { kind, entry, posts, prev, next } = Astro.props;
-const { Content, remainingHeadings } = await render(entry);
+const { Content } = await render(entry);
 const d = entry.data;
 const num = (n: number) => String(n).padStart(2, '0');
 const fmt = (date: Date) => date.toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 const description = kind === 'blood' ? d.summary : `${d.title} — Ελπίδα Ζωής, Κομοτηνή.`;
 ---
-<Base title={kind === 'blood' ? `${d.title} — Το Αίμα, ${num(d.number)} · Ελπίδα Ζωής` : `${d.title} · Ελπίδα Ζωής`} description={description} type={kind === 'blood' ? 'article' : 'website'}>
+<Base title={kind === 'blood' ? `${d.title}: οδηγός ${d.number} για το αίμα — Ελπίδα Ζωής` : `${d.title} — Ελπίδα Ζωής`} description={description} type={kind === 'blood' ? 'article' : 'website'}>
   <main id="content">
     {kind === 'blood' ? (
-      <article class="article">
+      <article class="article" data-guide={d.number}>
         <header class="article__head wrap">
           <nav class="crumbs" aria-label="Διαδρομή">
             <ol><li><a href="/">Αρχική</a></li><li><a href="/#to-aima">Το Αίμα</a></li><li aria-current="page">{d.title}</li></ol>
@@ -34,7 +35,7 @@ const description = kind === 'blood' ? d.summary : `${d.title} — Ελπίδα 
           <div class="article__title">
             <p class="article__num" aria-hidden="true">{num(d.number)}</p>
             <div>
-              <p class="kicker">Το Αίμα · Οδηγός {num(d.number)} από {posts.length}</p>
+              <p class="kicker">Οδηγός {d.number} από {posts.length} για το αίμα</p>
               <h1>{d.title}</h1>
               <p class="standfirst">{d.summary}</p>
             </div>
@@ -42,13 +43,12 @@ const description = kind === 'blood' ? d.summary : `${d.title} — Ελπίδα 
           <dl class="meta">
             <div><dt>Δημοσίευση</dt><dd><time datetime={isoDate(d.published)}>{fmt(d.published)}</time></dd></div>
             <div><dt>Ενημέρωση</dt><dd><time datetime={isoDate(d.updated)}>{fmt(d.updated)}</time></dd></div>
-            <div><dt>Σειρά</dt><dd>Το Αίμα</dd></div>
           </dl>
         </header>
         <div class="article__layout wrap">
           <aside class="toc" aria-label="Η σειρά «Το Αίμα»">
             <details class="toc__details">
-              <summary class="toc__title">Η σειρά · {posts.length} οδηγοί</summary>
+              <summary class="toc__title">Όλοι οι οδηγοί ({posts.length})</summary>
               <ol>
                 {posts.map((p) => (
                   <li><a href={`/${p.id}/`} aria-current={p.id === entry.id ? 'page' : undefined}><span>{num(p.data.number)}</span>{p.data.title}</a></li>
@@ -58,15 +58,16 @@ const description = kind === 'blood' ? d.summary : `${d.title} — Ελπίδα 
           </aside>
           <div class="prose">
             <Content />
+            {entry.id === 'συμβατότητα-ομάδων-αίματος' && <Compatibility headingLevel="h2" />}
             <footer class="article__foot">
               <p class="source">Πηγή: Ελπίδα Ζωής, σειρά «Το Αίμα». Το κείμενο έχει ενημερωτικό χαρακτήρα και δεν υποκαθιστά ιατρική συμβουλή.</p>
-              <a class="link-arrow" href="#content">Επιστροφή στην αρχή</a>
+              <a class="link-cta" href="#content">Επιστροφή στην αρχή</a>
             </footer>
           </div>
         </div>
         <nav class="pager wrap" aria-label="Προηγούμενος και επόμενος οδηγός">
-          {prev && <a class="pager__prev" href={`/${prev.id}/`} rel="prev"><span class="pager__label">← Προηγούμενο · {num(prev.data.number)}</span><span class="pager__title">{prev.data.title}</span></a>}
-          {next && <a class="pager__next" href={`/${next.id}/`} rel="next"><span class="pager__label">Επόμενο · {num(next.data.number)} →</span><span class="pager__title">{next.data.title}</span></a>}
+          {prev && <a class="pager__prev" href={`/${prev.id}/`} rel="prev"><span class="pager__label">Προηγούμενος οδηγός</span><span class="pager__title">{prev.data.title}</span></a>}
+          {next && <a class="pager__next" href={`/${next.id}/`} rel="next"><span class="pager__label">Επόμενος οδηγός</span><span class="pager__title">{next.data.title}</span></a>}
         </nav>
       </article>
       <CtaBand />

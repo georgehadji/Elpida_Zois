@@ -19,6 +19,16 @@
   z-index: 5;
   background: var(--color-surface);
   border-block-end: var(--ui-rule-strong);
+
+  /* Frosted layer where supported; solid when the reader asks for less transparency or more contrast. */
+  @supports (backdrop-filter: blur(1px)) {
+    background: color-mix(in oklab, var(--color-surface) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    background: var(--color-surface);
+    backdrop-filter: none;
+  }
 }
 
 .masthead__top {
@@ -28,12 +38,11 @@
   padding-block: .3rem;
   border-block-end: var(--ui-rule);
   font-size: var(--step--1);
-  letter-spacing: .08em;
-  text-transform: uppercase;
   color: var(--color-text-muted);
 
   & span { display: none; }
   & a { display: inline-flex; align-items: center; min-block-size: 24px; text-decoration: none; }
+  & .masthead__links { display: flex; align-items: center; gap: 1.25rem; }
 
   @media (width >= 640px) {
     justify-content: space-between;
@@ -73,8 +82,6 @@
   cursor: pointer;
   font-size: var(--step--1);
   font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
 
   @media (width >= 900px) { display: none; }
 }
@@ -98,9 +105,12 @@
   overscroll-behavior: contain;
   opacity: 0;
   translate: 0 -1rem;
+  scale: .97;
+  transform-origin: top right; /* the menu button sits top-right: open from it, close back into it */
   transition:
     opacity .3s var(--ease-out),
     translate .3s var(--ease-out),
+    scale .3s var(--ease-out),
     display .3s allow-discrete,
     overlay .3s allow-discrete;
 
@@ -108,7 +118,8 @@
     display: flex;
     opacity: 1;
     translate: 0;
-    @starting-style { opacity: 0; translate: 0 -1rem; }
+    scale: 1;
+    @starting-style { opacity: 0; translate: 0 -1rem; scale: .97; }
   }
 
   & li { border-block-end: var(--ui-rule); }
@@ -133,6 +144,7 @@
     overflow: visible;
     opacity: 1;
     translate: none;
+    scale: none;
     transition: none;
 
     & ul { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.25rem); }
@@ -144,8 +156,6 @@
       padding: 0;
       font: 500 var(--step--1) / 1 var(--font-body);
       font-style: normal;
-      letter-spacing: .07em;
-      text-transform: uppercase;
       background: linear-gradient(currentColor, currentColor) 0 75% / 0 1px no-repeat;
       transition: background-size .3s var(--ease-out);
     }
@@ -156,3 +166,39 @@
 
 /* Lock page scroll while the mobile menu is open: :has() instead of a JS class. */
 html:has(#site-nav:popover-open) { overflow: hidden; }
+
+/* Theme switch in the top bar: a toggle button (aria-pressed = dark theme on). Shown by public/theme.js, so it never appears without JavaScript. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-block-size: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    inline-size: .8em;
+    block-size: .8em;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+    transition: rotate .45s var(--ease-out);
+  }
+  &[aria-pressed="true"]::before { rotate: 180deg; } /* the filled half turns over: the visible pressed state */
+  &:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: .2em; }
+  &[hidden] { display: none; }
+}
+
+/* Once content scrolls under the sticky masthead, a soft shadow separates the two. Scroll-driven, no JavaScript. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Longhands on purpose: the minifier would fold a shorthand plus timeline into an invalid shorthand. */
+    .masthead { animation-name: masthead-lift; animation-fill-mode: both; animation-timing-function: linear; animation-timeline: scroll(); animation-range: 0 8rem; }
+  }
+}
+@keyframes masthead-lift { to { box-shadow: 0 .5rem 1.25rem -1rem rgb(0 0 0 / .45); } }

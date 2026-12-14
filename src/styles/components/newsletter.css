@@ -16,7 +16,7 @@
 
   @media (width >= 900px) {
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    align-items: end;
+    align-items: start; /* heading and form share the top edge */
   }
 }
 
@@ -25,8 +25,6 @@
     display: block;
     margin-block-end: var(--space-2xs);
     font-size: var(--step--1);
-    letter-spacing: .1em;
-    text-transform: uppercase;
     color: var(--color-text-muted);
   }
 
@@ -65,8 +63,6 @@
     cursor: pointer;
     font-size: var(--step--1);
     font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
     transition: background-color .2s, color .2s;
 
     &:hover:not(:disabled) { background: var(--color-fill-accent); color: var(--color-on-fill); }
@@ -97,6 +93,7 @@
 
   & input { flex: none; inline-size: 1.35rem; block-size: 1.35rem; margin: .1rem 0 0; cursor: pointer; }
   &:has(:checked) { color: var(--color-text); }
+  &:has(:user-invalid) { color: var(--color-accent); }
 }
 
 .turnstile { margin-block-start: var(--space-s); min-block-size: 65px; }
@@ -106,6 +103,13 @@
   margin-block-start: var(--space-s);
   font-size: var(--step--1);
 
+  &:not(:empty) { animation: rise .3s var(--ease-out) both; }
   &[data-state="ok"] { color: var(--color-success); }
   &[data-state="error"] { color: var(--color-accent); }
 }
+
+/* While the request is in flight the button breathes, so a slow network reads as "working", not "stuck". */
+@media (prefers-reduced-motion: no-preference) {
+  .nl-form[aria-busy="true"] button { animation: busy .8s ease-in-out infinite alternate; }
+}
+@keyframes busy { to { opacity: .35; } }

@@ -10,7 +10,7 @@
   font: 300 var(--step-3) / 1.1 var(--font-display);
   letter-spacing: -.015em;
 
-  & strong { font-weight: 500; font-style: italic; color: var(--color-accent); }
+  & strong { font-weight: 500; font-style: italic; }
 }
 
 .steps {

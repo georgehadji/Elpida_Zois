@@ -2,19 +2,21 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Newsletter from '../components/Newsletter.astro';
+import Compatibility from '../components/Compatibility.astro';
+import { Picture } from 'astro:assets';
+import donors from '../assets/2-Donors-Large.webp';
 const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.data.number);
 ---
-<Base title="Ελπίδα Ζωής — Σωματείο εθελοντών αιμοδοτών · Κομοτηνή" description="Σωματείο αιμοληπτών, εθελοντών αιμοδοτών, αιμοπεταλιοδοτών και δωρητών μυελού των οστών, με έδρα την Κομοτηνή. Οδηγοί για το αίμα, έγγραφα και εγγραφή μελών.">
+<Base title="Ελπίδα Ζωής — Σωματείο εθελοντών αιμοδοτών στην Κομοτηνή" description="Σωματείο αιμοληπτών, εθελοντών αιμοδοτών, αιμοπεταλιοδοτών και δωρητών μυελού των οστών, με έδρα την Κομοτηνή. Οδηγοί για το αίμα, έγγραφα και εγγραφή μελών.">
 <main id="content">
 <!-- ═════ Hero ═════ -->
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero__main">
-      <p class="kicker">Σωματείο εθελοντών αιμοδοτών</p>
       <h1 id="hero-title">Δίνουμε αίμα.<br><em>Δίνουμε ελπίδα.</em></h1>
-      <p class="lede dropcap">Ένα σωματείο αιμοληπτών, εθελοντών αιμοδοτών, αιμοπεταλιοδοτών και δωρητών μυελού των οστών, με έδρα την Κομοτηνή. Γνωρίστε μας, μάθετε για το αίμα και γίνετε μέλος.</p>
+      <p class="lede">Σωματείο αιμοληπτών, εθελοντών αιμοδοτών, αιμοπεταλιοδοτών και δωρητών μυελού των οστών, με έδρα την Κομοτηνή. Γνωρίστε μας, μάθετε για το αίμα και γίνετε μέλος.</p>
       <div class="actions">
         <a class="btn" href="/#melos">Γίνε μέλος</a>
-        <a class="link-arrow" href="/#to-aima">Οι οδηγοί για το αίμα</a>
+        <a class="link-cta" href="/#to-aima">Οι οδηγοί για το αίμα</a>
       </div>
     </div>
     <aside class="hero__aside" aria-label="Απόσπασμα">
@@ -22,19 +24,17 @@ const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.da
         <p>«Εγώ είμαι ώριμο τέκνο της ανάγκης…»</p>
       </blockquote>
       <p class="attribution">Κώστας Βάρναλης</p>
-      <p class="aside-note">Με αυτόν τον στίχο συστήθηκε δημόσια το σωματείο το 2023.</p>
     </aside>
   </section>
 
   <figure class="feature">
-    <img src="/img/2-Donors-Large.webp" alt="Δύο αιμοδότες, ο ένας με κόκκινη και ο άλλος με λευκή μπλούζα, με επιθέματα σε σχήμα καρδιάς στο μπράτσο." width="2560" height="1707" fetchpriority="high">
-    <figcaption class="wrap"><span>Εικ. 1</span> Κάθε αιμοδοσία ξεκινά από μια απλή απόφαση.</figcaption>
+    <Picture src={donors} formats={['avif']} fallbackFormat="webp" widths={[640, 1024, 1600, 2560]} sizes="100vw" alt="Δύο αιμοδότες, ο ένας με κόκκινη και ο άλλος με λευκή μπλούζα, με επιθέματα σε σχήμα καρδιάς στο μπράτσο." fetchpriority="high" loading="eager" />
+    <figcaption><span class="wrap">Κάθε αιμοδοσία ξεκινά από μια απλή απόφαση.</span></figcaption>
   </figure>
 
   <!-- ═════ I. Το Αίμα ═════ -->
   <section id="to-aima" class="section wrap" aria-labelledby="aima-title">
     <header class="section__head">
-      <p class="section__num">I.</p>
       <h2 id="aima-title">Το Αίμα</h2>
       <p class="section__intro">Έντεκα σύντομοι οδηγοί για να καταλάβετε τι δίνετε όταν δίνετε αίμα — και γιατί μετράει.</p>
     </header>
@@ -42,22 +42,22 @@ const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.da
       {posts.map((p) => (
         <li><a href={`/${p.id}/`}><span class="n">{String(p.data.number).padStart(2, "0")}</span><h3>{p.data.title}</h3><p>{p.data.summary}</p></a></li>
       ))}
-      <li class="series__end"><a href={`/${posts.at(-1)!.id}/`}><span class="n" aria-hidden="true">→</span><h3>Όλοι οι οδηγοί</h3><p>Διαβάστε τη σειρά από την αρχή.</p></a></li>
     </ol>
   </section>
+
+  <div class="section wrap"><Compatibility /></div>
 
   <!-- ═════ II. Η επιστολή ═════ -->
   <section class="letter" aria-labelledby="letter-title">
     <div class="wrap letter__grid">
       <header class="section__head section__head--side">
-        <p class="section__num">II.</p>
         <h2 id="letter-title">Λίγα λόγια από την&nbsp;πρόεδρο</h2>
       </header>
       <div class="letter__body">
         <p class="dropcap">Είμαι η Δέσποινα Θάνου και σας παρουσιάζω το σωματείο αιμοδοσίας «Ελπίδα Ζωής», στου οποίου το Διοικητικό Συμβούλιο είμαι πρόεδρος. Το σωματείο ιδρύθηκε επίσημα στις 19 Απριλίου 2023, στην Κομοτηνή — όχι στην Αθήνα, όπως συνήθως γίνεται με τέτοιες πρωτοβουλίες.</p>
         <p>Στόχος μας είναι η οργανωμένη συλλογή, ο έλεγχος, η συντήρηση και η διανομή αίματος, με σεβασμό στο δικαίωμα κάθε ανθρώπου να έχει τον πρώτο και τον τελευταίο λόγο για την υγεία του.</p>
         <p class="signature">Δέσποινα Θάνου<span>Ιδρύτρια &amp; πρόεδρος του Δ.Σ.</span></p>
-        <a class="link-arrow" href="/ποιοί-είμαστε/">Διαβάστε ολόκληρη την επιστολή</a>
+        <a class="link-cta" href="/ποιοί-είμαστε/">Γνωρίστε το σωματείο</a>
       </div>
     </div>
   </section>
@@ -65,16 +65,15 @@ const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.da
   <!-- ═════ III. Γίνε μέλος ═════ -->
   <section id="melos" class="section wrap" aria-labelledby="melos-title">
     <header class="section__head">
-      <p class="section__num">III.</p>
       <h2 id="melos-title">Γίνε μέλος</h2>
     </header>
     <div class="join">
-      <p class="join__statement">Ποιοι μπορούν να γίνουν μέλη;<br><strong>Όλοι, ανεξαιρέτως.</strong></p>
+      <p class="join__statement">Ποιοι μπορούν <br>να γίνουν μέλη;<br><strong>Όλοι, ανεξαιρέτως.</strong></p>
       <ol class="steps">
         <li>
           <h3>Κατεβάστε την αίτηση</h3>
           <p>Ένα σύντομο έντυπο εγγραφής.</p>
-          <a class="file" href="/files/Αίτηση_Εγγραφής.docx" download>Αίτηση εγγραφής <span>DOCX · 13 KB</span></a>
+          <a class="file" href="/files/Αίτηση_Εγγραφής.docx" download>Αίτηση εγγραφής <span>DOCX, 13 KB</span></a>
         </li>
         <li>
           <h3>Συμπληρώστε τη</h3>
@@ -83,7 +82,7 @@ const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.da
         <li>
           <h3>Στείλτε τη σε εμάς</h3>
           <p>Μέσω της σελίδας επικοινωνίας. Θα σας απαντήσουμε το συντομότερο.</p>
-          <a class="link-arrow" href="/επικοινωνία/">Επικοινωνία</a>
+          <a class="link-cta" href="/επικοινωνία/">Επικοινωνία</a>
         </li>
       </ol>
     </div>
@@ -92,9 +91,8 @@ const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.da
   <!-- ═════ IV. Αρχεία ═════ -->
   <section id="arxeia" class="section wrap" aria-labelledby="arxeia-title">
     <header class="section__head">
-      <p class="section__num">IV.</p>
       <h2 id="arxeia-title">Αρχεία</h2>
-      <p class="section__intro">Το καταστατικό και τα κείμενα του σωματείου, ελεύθερα για ανάγνωση.</p>
+      <p class="section__intro">Το καταστατικό και τα κείμενα του σωματείου, <br>ελεύθερα για ανάγνωση.</p>
     </header>
     <table class="docs">
       <caption class="visually-hidden">Έγγραφα του σωματείου</caption>
@@ -102,8 +100,9 @@ const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.da
       <tbody>
         <tr><th scope="row">Καταστατικό ίδρυσης</th><td>PDF</td><td>3,7 MB</td><td><a href="/files/Καταστατικό-Ίδρυσης-WEB.pdf">Άνοιγμα<span class="visually-hidden">: Καταστατικό ίδρυσης</span></a></td></tr>
         <tr><th scope="row">Ασφάλεια αίματος</th><td>PDF</td><td>1,4 MB</td><td><a href="/files/Ασφάλεια-αίματος-τελικής-μορφής.pdf">Άνοιγμα<span class="visually-hidden">: Ασφάλεια αίματος</span></a></td></tr>
-        <tr><th scope="row">Εναλλακτικές μορφές μετάγγισης</th><td>PDF</td><td>10,6 MB</td><td><a href="/files/05.-Εναλλακτικές-Μορφές-Μετάγγισης.pdf">Άνοιγμα<span class="visually-hidden">: Εναλλακτικές μορφές μετάγγισης</span></a></td></tr>
+        <tr><th scope="row">Εναλλακτικές μορφές μετάγγισης</th><td>PDF</td><td>5,1 MB</td><td><a href="/files/05.-Εναλλακτικές-Μορφές-Μετάγγισης.pdf">Άνοιγμα<span class="visually-hidden">: Εναλλακτικές μορφές μετάγγισης</span></a></td></tr>
         <tr><th scope="row">Επιστολή προς τη Διοικήτρια</th><td>PDF</td><td>167 KB</td><td><a href="/files/ΠΡΟΣ-ΤΗΝ-ΔΙΟΙΚΗΤΡΙΑ.pdf">Άνοιγμα<span class="visually-hidden">: Επιστολή προς τη Διοικήτρια</span></a></td></tr>
+        <tr><th scope="row">Καρτέλες εκπαιδευτικού</th><td>PDF</td><td>791 KB</td><td><a href="/files/Καρτέλες-Εκπαιδευτικού.pdf">Άνοιγμα<span class="visually-hidden">: Καρτέλες εκπαιδευτικού</span></a></td></tr>
         <tr><th scope="row">Αίτηση εγγραφής</th><td>DOCX</td><td>13 KB</td><td><a href="/files/Αίτηση_Εγγραφής.docx" download>Λήψη<span class="visually-hidden">: Αίτηση εγγραφής</span></a></td></tr>
       </tbody>
     </table>

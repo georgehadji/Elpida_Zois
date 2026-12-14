@@ -25,6 +25,8 @@
 @import url("components/toc.css") layer(components);
 @import url("components/prose.css") layer(components);
 @import url("components/pager.css") layer(components);
+@import url("components/compat.css") layer(components);
+@import url("components/pages.css") layer(components);
 
 @import url("utilities.css") layer(utilities);
 @import url("print.css") layer(utilities) print;

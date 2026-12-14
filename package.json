@@ -8,15 +8,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "test": "node --test \"shared/**/*.test.js\" \"worker/**/*.test.js\""
+    "test": "node --test \"shared/**/*.test.js\" \"worker/**/*.test.js\"",
+    "package:apache": "astro build && node scripts/package-apache.mjs"
   },
   "devDependencies": {
     "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/commissioner": "^5.3.1",
+    "@fontsource-variable/noto-serif-display": "^5.3.1",
     "astro": "^7.5.1",
-    "turndown": "^7.2.5"
-  },
-  "dependencies": {
-    "@fontsource/commissioner": "^5.3.1",
-    "@fontsource/noto-serif-display": "^5.3.1"
+    "turndown": "^7.2.5",
+    "wrangler": "^4.173.1"
   }
 }

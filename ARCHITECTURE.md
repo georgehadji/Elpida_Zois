@@ -75,3 +75,11 @@ The Worker tests go through `worker/index.js` with Turnstile and KV stubbed.
 Content lives in `src/content/{blood,pages}/*.md` (typed in `src/content.config.ts`); `scripts/export-wp.mjs` is the one-off WordPress importer.
 Headers, redirects and robots are in `public/`. CSP ships Report-Only first; enforce after a week of clean reports.
 Open items: contact form + endpoint, real Turnstile key, KV id in `wrangler.toml`, proofread converted Greek text.
+
+## Deploy on Apache + PHP hosting (current host)
+
+- `npm run package:apache` builds and assembles `deploy/public_html` = `dist/` + `server/apache/` (without the Cloudflare-only `_headers` / `_redirects`). Upload its contents into `public_html` (or `httpdocs` on Plesk).
+- `server/apache/.htaccess` mirrors `public/_headers` and `public/_redirects`: keep all three in step.
+- `server/apache/api/newsletter.php` ports `worker/routes/newsletter.js` (same checks, same answers). Needs PHP 8.1+ with curl.
+- Data and the Turnstile secret live outside the web root in `../elpida-data/` (`config.php` returns `['turnstile_secret' => '...']`; created by hand, never committed). Subscribers are `subscribers/<sha256>.json`.
+- The Cloudflare Worker setup (`wrangler.toml`, `worker/`) stays as an alternative host.

@@ -1,4 +1,5 @@
 // One-off: WordPress REST API -> Markdown. Run: node scripts/export-wp.mjs
+// The imported content was edited by hand afterwards, so existing files are never overwritten (flag wx).
 import { writeFile } from 'node:fs/promises';
 import TurndownService from 'turndown';
 
@@ -32,11 +33,11 @@ for (const p of await get('posts')) {
   if (!s) { console.warn('skip', slug); continue; }
   const fm = ['---', `title: ${q(text(p.title.rendered))}`, `number: ${s[0]}`, `summary: ${q(s[1])}`,
     `published: ${p.date.slice(0, 10)}`, `updated: ${p.modified.slice(0, 10)}`, '---', ''].join('\n');
-  await writeFile(`src/content/blood/${slug}.md`, fm + '\n' + md(p.content.rendered));
+  await writeFile(`src/content/blood/${slug}.md`, fm + '\n' + md(p.content.rendered), { flag: 'wx' });
 }
 for (const p of await get('pages')) {
   const slug = decodeURIComponent(p.slug);
   if (slug === 'αρχική') continue;
   const fm = ['---', `title: ${q(text(p.title.rendered))}`, `updated: ${p.modified.slice(0, 10)}`, '---', ''].join('\n');
-  await writeFile(`src/content/pages/${slug}.md`, fm + '\n' + md(p.content.rendered));
+  await writeFile(`src/content/pages/${slug}.md`, fm + '\n' + md(p.content.rendered), { flag: 'wx' });
 }

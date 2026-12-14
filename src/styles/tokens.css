@@ -1,14 +1,16 @@
 /* Design tokens in three tiers. Components use tiers 2 and 3 only.
    Colours use light-dark(): a section that sets color-scheme: dark (newsletter, footer)
-   flips every semantic colour inside it with no extra rules. */
+   flips every semantic colour inside it with no extra rules.
+   Light is the default; public/theme.js sets data-theme="dark" when the reader picks dark. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   interpolate-size: allow-keywords; /* lets height animate to auto (see toc.css) */
 
   /* ── Tier 1: literal values ── */
-  --cream-50: #F6F1EA;
-  --cream-100: #EDE5DA;
-  --cream-300: #D9CFC2;
+  /* "Donor card": a cool label white instead of cream paper. */
+  --paper-50: #FBFBF8;   /* label white */
+  --paper-100: #ECEBE6;  /* gauze */
+  --paper-300: #D6D3CB;
   --stone-500: #8F857E;
   --stone-700: #5B504A;
   --ink-700: #3A332F;
@@ -20,22 +22,28 @@
   --green-300: #9BE3A8;
   --green-700: #1F6B33;
 
-  --font-serif: "Noto Serif Display", Georgia, "Times New Roman", serif;
-  --font-sans: Commissioner, "Segoe UI", system-ui, sans-serif;
+  /* ABO label colour code (O blue, A yellow, B pink, AB white). Fills and outlines only, never text. */
+  --group-o: #2C63A8;
+  --group-a: #E2B832;
+  --group-b: #D9809B;
+  --group-ab: var(--paper-50);
+
+  --font-serif: "Noto Serif Display Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Commissioner Variable", "Segoe UI", system-ui, sans-serif;
 
   /* ── Tier 2: semantic ── */
-  --color-surface: light-dark(var(--cream-50), var(--ink-800));
-  --color-surface-sunken: light-dark(var(--cream-100), var(--ink-900));
-  --color-text: light-dark(var(--ink-900), var(--cream-100));
-  --color-text-muted: light-dark(var(--stone-700), var(--cream-300));  /* ≥ 7:1 on surface */
+  --color-surface: light-dark(var(--paper-50), var(--ink-800));
+  --color-surface-sunken: light-dark(var(--paper-100), var(--ink-900));
+  --color-text: light-dark(var(--ink-900), var(--paper-100));
+  --color-text-muted: light-dark(var(--stone-700), var(--paper-300));  /* ≥ 7:1 on surface */
   --color-placeholder: var(--stone-500);
-  --color-border: light-dark(var(--cream-300), var(--ink-700));
-  --color-border-strong: light-dark(var(--ink-900), var(--cream-100));
+  --color-border: light-dark(var(--paper-300), var(--ink-700));
+  --color-border-strong: light-dark(var(--ink-900), var(--paper-100));
   --color-accent: light-dark(var(--red-600), var(--red-300));         /* text and lines */
   --color-success: light-dark(var(--green-700), var(--green-300));
   --color-fill-accent: var(--red-600);                                 /* red fills keep the brand red */
   --color-fill-accent-hover: var(--red-700);
-  --color-on-fill: var(--cream-50);
+  --color-on-fill: var(--paper-50);
   --color-on-light: var(--ink-900);
 
   --font-display: var(--font-serif);
@@ -67,3 +75,5 @@
   --ui-sticky-offset: 5.5rem;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
+
+:root[data-theme="dark"] { color-scheme: dark; }

@@ -1,0 +1,69 @@
+---
+// Red-cell compatibility: pick your group, see who you can give to and receive from.
+// No JavaScript: radio buttons + :has() (styles/components/compat.css) show one answer panel.
+// The full 8 × 8 table below is the reference for every browser and for screen readers.
+interface Props { headingLevel?: 'h2' | 'h3'; }
+const { headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+
+const GROUPS = ['O−', 'O+', 'A−', 'A+', 'B−', 'B+', 'AB−', 'AB+'] as const;
+const ID = ['om', 'op', 'am', 'ap', 'bm', 'bp', 'abm', 'abp'];
+const abo = (g: string) => g.slice(0, -1);
+const rhPlus = (g: string) => g.endsWith('+');
+// Donor red cells fit when the recipient has every antigen the donor has (ABO and Rh D).
+const fits = (donor: string, recipient: string) =>
+  [...abo(donor).replace('O', '')].every((a) => abo(recipient).includes(a)) && (!rhPlus(donor) || rhPlus(recipient));
+const tone = (g: string) => ({ O: 'o', A: 'a', B: 'b', AB: 'ab' })[abo(g)];
+
+const answer = (g: string) => {
+  const give = GROUPS.filter((r) => fits(g, r));
+  const get = GROUPS.filter((d) => fits(d, g));
+  const giveText = give.length === 8 ? 'σε όλες τις ομάδες' : `σε ${give.join(', ')}`;
+  const getText = get.length === 8 ? 'από όλες τις ομάδες' : `από ${get.join(', ')}`;
+  return { give, get, text: `Με ομάδα ${g} δίνετε ερυθρά ${giveText} και λαμβάνετε ${getText}.` };
+};
+---
+<section class="compat" aria-labelledby="compat-title">
+  <H id="compat-title" class="compat__title">Ποιος δίνει σε ποιον;</H>
+  <p class="compat__intro">Διαλέξτε την ομάδα αίματός σας. Ο πίνακας αφορά τα ερυθρά αιμοσφαίρια, τη συνηθέστερη μετάγγιση.</p>
+
+  <fieldset class="compat__pick">
+    <legend>Η ομάδα σας</legend>
+    {GROUPS.map((g, i) => (
+      <label class="tag" data-tone={tone(g)}>
+        <input type="radio" name="compat-group" id={`cg-${ID[i]}`} value={g}><span>{g}</span>
+      </label>
+    ))}
+  </fieldset>
+
+  <div class="compat__answers">
+    <p class="compat__hint">Επιλέξτε μια ομάδα για να δείτε την απάντηση.</p>
+    {GROUPS.map((g, i) => {
+      const a = answer(g);
+      return (
+        <div class="compat__answer" data-for={ID[i]}>
+          <p class="compat__text">{a.text}</p>
+          <dl>
+            <div><dt>Δίνετε σε</dt><dd>{GROUPS.map((r) => <span class="bag" data-tone={tone(r)} data-ok={a.give.includes(r) ? '' : undefined}>{r}</span>)}</dd></div>
+            <div><dt>Λαμβάνετε από</dt><dd>{GROUPS.map((d) => <span class="bag" data-tone={tone(d)} data-ok={a.get.includes(d) ? '' : undefined}>{d}</span>)}</dd></div>
+          </dl>
+        </div>
+      );
+    })}
+  </div>
+
+  <details class="compat__table">
+    <summary>Ο πλήρης πίνακας συμβατότητας</summary>
+    <div class="compat__scroll" tabindex="0" role="region" aria-label="Πίνακας συμβατότητας ερυθρών">
+      <table>
+        <caption>Συμβατότητα ερυθρών αιμοσφαιρίων: γραμμή ο δότης, στήλη ο λήπτης. ✓ σημαίνει συμβατό.</caption>
+        <thead><tr><th scope="col">Δότης \ Λήπτης</th>{GROUPS.map((r) => <th scope="col">{r}</th>)}</tr></thead>
+        <tbody>
+          {GROUPS.map((d) => (
+            <tr><th scope="row">{d}</th>{GROUPS.map((r) => fits(d, r) ? <td class="ok">✓<span class="visually-hidden"> συμβατό</span></td> : <td><span class="visually-hidden">όχι</span></td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>

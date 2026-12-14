@@ -2,9 +2,7 @@
 .kicker {
   font-size: var(--step--1);
   font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-text-muted);
 }
 
 /* Drop cap: initial-letter where supported, float fallback elsewhere (e.g. Safari, which only has the -webkit- form). */
@@ -25,5 +23,4 @@
     padding: 0;
     margin-inline-end: .14em;
   }
-  .lede.dropcap::first-letter { initial-letter: 2; }
 }

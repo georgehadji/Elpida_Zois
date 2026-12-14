@@ -12,13 +12,12 @@
   text-decoration: none;
   font-size: var(--step--1);
   font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
   text-box: trim-both cap alphabetic; /* optical centring, where supported */
-  transition: background-color .2s, translate .2s var(--ease-out);
+  transition: background-color .2s, translate .2s var(--ease-out), scale .1s;
 
   &:hover { background: var(--color-fill-accent-hover); color: var(--color-on-fill); }
   @media (hover: hover) { &:hover { translate: 0 -2px; } }
+  &:active { translate: 0; scale: .97; } /* press: the button settles back under the finger */
   @media (forced-colors: active) { border: 1px solid ButtonText; }
 }
 
@@ -29,20 +28,20 @@
   &:hover { background: var(--color-on-light); color: var(--color-on-fill); }
 }
 
-.link-arrow {
+/* Emphasised text link (no arrow: the underline already says "link"). */
+.link-cta {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
   min-block-size: var(--ui-tap);
   font-weight: 500;
   text-decoration: none;
-  border-block-end: 1px solid currentColor;
+  /* Underline drawn as a background so it can thicken on hover without shifting the text. */
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: background-size .2s var(--ease-out), color .2s;
 
-  &::after {
-    content: "→" / ""; /* decorative: empty alt text for screen readers */
-    transition: translate .25s var(--ease-out);
-  }
-  &:hover::after { translate: .3rem 0; }
+  &:hover { background-size: 100% 2px; color: var(--color-accent); }
+  @media (forced-colors: active) { text-decoration: underline; }
 }
 
 /* Download link with file type and size. Hover inverts by swapping the two semantic colours. */
@@ -57,8 +56,9 @@
   text-decoration: none;
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color .2s, color .2s;
+  transition: background-color .2s, color .2s, scale .1s;
 
+  &:active { scale: .98; }
   & span { font-size: var(--step--1); color: var(--color-text-muted); }
 
   &:hover {

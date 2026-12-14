@@ -1,0 +1,136 @@
+/* "Ποιος δίνει σε ποιον;": the one bold element on the home page.
+   Group colours follow the ABO label code and are used here only, as fills and outlines (never as text).
+   Showing an answer needs :has(); without it every answer stays visible, which is still correct. */
+.compat {
+  /* --tone colours the tag band and the bag fill; --on-tone is the text on a filled bag (≥ 5.9:1 for every group). */
+  --tone: var(--color-border-strong);
+  --on-tone: var(--color-on-light);
+  & [data-tone="o"] { --tone: var(--group-o); --on-tone: #fff; }
+  & [data-tone="a"] { --tone: var(--group-a); }
+  & [data-tone="b"] { --tone: var(--group-b); }
+  & [data-tone="ab"] { --tone: var(--color-border-strong); }
+  & .bag[data-tone="ab"] { --tone: var(--group-ab); }
+
+  border-block: var(--ui-rule-strong);
+  padding-block: var(--space-l);
+}
+
+.compat__title { font-size: var(--step-4); font-weight: 300; letter-spacing: -.03em; line-height: 1; }
+.compat__intro { max-inline-size: 46ch; margin-block: var(--space-s) var(--space-m); color: var(--color-text-muted); }
+
+/* Group picker: eight labels in the style of a blood-bag tag (colour band on the left). */
+.compat__pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  border: 0;
+  padding: 0;
+  margin: 0;
+
+  & legend { margin-block-end: var(--space-2xs); font-weight: 600; font-size: var(--step--1); }
+}
+
+.tag {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 4.25rem;
+  min-block-size: var(--ui-tap);
+  padding-inline: .9rem .75rem;
+  border: 1px solid var(--color-border-strong);
+  border-inline-start: .45rem solid var(--tone);
+  font: 500 var(--step-1) / 1 var(--font-display);
+  font-variant-numeric: lining-nums;
+  cursor: pointer;
+  transition: background-color .15s, color .15s, scale .1s;
+
+  &:active { scale: .96; }
+  & input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  &:hover { background: var(--color-surface-sunken); }
+  &:has(:focus-visible) { outline: 2px solid var(--ui-focus); outline-offset: 2px; }
+  &:has(:checked) { background: var(--color-text); color: var(--color-surface); }
+}
+
+.compat__answers { margin-block-start: var(--space-m); min-block-size: 9.5rem; }
+.compat__hint { color: var(--color-text-muted); }
+.compat__text { font: italic 300 var(--step-2) / 1.25 var(--font-display); max-inline-size: 34ch; text-wrap: balance; }
+
+.compat__answer dl { display: grid; gap: var(--space-s); margin-block-start: var(--space-m); }
+.compat__answer dl > div { display: grid; gap: var(--space-2xs); @container (width >= 40rem) { grid-template-columns: 9rem 1fr; align-items: center; } }
+.compat__answer dt { font-weight: 600; font-size: var(--step--1); }
+.compat__answer dd { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+/* A "bag": empty outline when incompatible, filled with the group colour when compatible. */
+.bag {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 3.1rem;
+  block-size: 2.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: .35rem .35rem .9rem .9rem;
+  font-size: var(--step--1);
+  font-variant-numeric: lining-nums;
+  color: var(--color-text-muted);
+
+  &[data-ok] {
+    border: 1px solid var(--color-border-strong);
+    background: linear-gradient(var(--tone), var(--tone)) bottom / 100% 100% no-repeat;
+    color: var(--on-tone);
+    font-weight: 600;
+  }
+}
+
+/* One answer at a time, chosen by the checked radio. */
+@supports selector(:has(*)) {
+  .compat__answer { display: none; }
+  .compat:has(:checked) .compat__hint { display: none; }
+  .compat:has(#cg-om:checked) [data-for="om"],
+  .compat:has(#cg-op:checked) [data-for="op"],
+  .compat:has(#cg-am:checked) [data-for="am"],
+  .compat:has(#cg-ap:checked) [data-for="ap"],
+  .compat:has(#cg-bm:checked) [data-for="bm"],
+  .compat:has(#cg-bp:checked) [data-for="bp"],
+  .compat:has(#cg-abm:checked) [data-for="abm"],
+  .compat:has(#cg-abp:checked) [data-for="abp"] { display: block; }
+}
+@supports not selector(:has(*)) {
+  .compat__hint { display: none; }
+  .compat__answer + .compat__answer { margin-block-start: var(--space-m); }
+}
+
+/* Motion when an answer appears: the sentence rises in, then the compatible bags fill in sequence.
+   Both restart on every choice, because the panel goes from display: none to shown. */
+@media (prefers-reduced-motion: no-preference) {
+  .compat__text { animation: rise .4s var(--ease-out) both; }
+  .bag[data-ok] { animation: fill .5s var(--ease-out) both; }
+  dd .bag:nth-child(2) { animation-delay: .04s; } dd .bag:nth-child(3) { animation-delay: .08s; }
+  dd .bag:nth-child(4) { animation-delay: .12s; } dd .bag:nth-child(5) { animation-delay: .16s; }
+  dd .bag:nth-child(6) { animation-delay: .2s; }  dd .bag:nth-child(7) { animation-delay: .24s; }
+  dd .bag:nth-child(8) { animation-delay: .28s; }
+}
+@keyframes fill { from { background-size: 100% 0; } }
+
+.compat__table {
+  margin-block-start: var(--space-m);
+
+  & summary { display: inline-flex; align-items: center; min-block-size: var(--ui-tap); cursor: pointer; font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
+  & table { border-collapse: collapse; font-variant-numeric: lining-nums; }
+  & caption { text-align: start; padding-block: var(--space-2xs); font-size: var(--step--1); color: var(--color-text-muted); }
+  & :is(th, td) { min-inline-size: 2.75rem; padding: .5rem; border: var(--ui-rule); text-align: center; }
+  & thead th:first-child, & tbody th { text-align: start; white-space: nowrap; }
+  & td.ok { font-weight: 600; background: var(--color-surface-sunken); }
+}
+.compat__scroll { overflow-x: auto; &:focus-visible { outline: 2px solid var(--ui-focus); } }
+
+@media (forced-colors: active) {
+  .bag[data-ok] { background: Highlight; color: HighlightText; }
+  .tag:has(:checked) { background: Highlight; color: HighlightText; }
+}
+
+/* The full table opens with the same height animation as the guides index (toc.css). */
+.compat__table::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size .35s var(--ease-out), content-visibility .35s allow-discrete;
+}
+.compat__table[open]::details-content { block-size: auto; }

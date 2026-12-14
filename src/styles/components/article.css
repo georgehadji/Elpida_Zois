@@ -51,7 +51,7 @@
   border-block-start: var(--ui-rule-strong);
   font-size: var(--step--1);
 
-  & dt { letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted); }
+  & dt { color: var(--color-text-muted); }
   & dd { font-weight: 500; }
 }
 

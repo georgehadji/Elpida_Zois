@@ -1,0 +1,47 @@
+---
+// «Επικοινωνία»: phone first (the association answers calls on weekday evenings), then hours and place.
+// Text from the original WordPress page (content/pages/επικοινωνία.md, removed).
+import Base from '../layouts/Base.astro';
+
+const days = ['Δευ', 'Τρι', 'Τετ', 'Πεμ', 'Παρ', 'Σαβ', 'Κυρ'];
+const openDays = 5; // Monday to Friday
+---
+<Base title="Επικοινωνία — Ελπίδα Ζωής" description="Τηλέφωνο και ώρες επικοινωνίας της Ελπίδας Ζωής, σωματείου αιμοδοσίας στην Κομοτηνή.">
+  <main id="content" class="contact">
+    <header class="page-head wrap">
+      <nav class="crumbs" aria-label="Διαδρομή">
+        <ol><li><a href="/">Αρχική</a></li><li aria-current="page">Επικοινωνία</li></ol>
+      </nav>
+      <h1>Επικοινωνία</h1>
+      <p class="page-head__lede">Θα χαρούμε να σας ακούσουμε.</p>
+    </header>
+
+    <section class="wrap split split--tight" aria-labelledby="call-title">
+      <h2 id="call-title" class="side-label">Τηλέφωνο</h2>
+      <div class="split__body">
+        <a class="call__number" href="tel:+306981482669">698 148 2669</a>
+        <p class="call__note">Για εγγραφή μέλους, ερωτήσεις για την αιμοδοσία ή για να στείλετε την αίτησή σας.</p>
+      </div>
+    </section>
+
+    <section class="wrap split split--tight" aria-labelledby="hours-title">
+      <h2 id="hours-title" class="side-label">Ώρες</h2>
+      <div class="split__body">
+        <p class="hours__text">Δευτέρα έως Παρασκευή, <span>19:00–21:00</span></p>
+        <ol class="week" aria-hidden="true">
+          {days.map((day, i) => (
+            <li data-open={i < openDays ? '' : undefined}><span>{day}</span>{i < openDays ? '19–21' : '—'}</li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap split split--tight" aria-labelledby="place-title">
+      <h2 id="place-title" class="side-label">Πού είμαστε</h2>
+      <div class="split__body">
+        <p class="place__city">Κομοτηνή</p>
+        <p>Γραπτώς μπορείτε να μας βρείτε στο <a href="https://www.facebook.com/profile.php?id=100091313244034" rel="noopener">Facebook</a>.</p>
+      </div>
+    </section>
+  </main>
+</Base>

@@ -42,8 +42,6 @@
       text-align: start;
       font-size: var(--step--1);
       font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
       color: var(--color-text-muted);
     }
     & tbody th { padding-block: 1.1rem; padding-inline: 0 1rem; }

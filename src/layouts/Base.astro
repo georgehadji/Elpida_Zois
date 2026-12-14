@@ -1,20 +1,16 @@
 ---
-import '@fontsource/noto-serif-display/greek-300.css';
-import '@fontsource/noto-serif-display/greek-500.css';
-import '@fontsource/noto-serif-display/greek-600.css';
-import '@fontsource/noto-serif-display/greek-300-italic.css';
-import '@fontsource/noto-serif-display/greek-400-italic.css';
-import '@fontsource/noto-serif-display/latin-300.css';
-import '@fontsource/noto-serif-display/latin-500.css';
-import '@fontsource/commissioner/400.css';
-import '@fontsource/commissioner/500.css';
-import '@fontsource/commissioner/600.css';
+// Variable fonts: one file per family and style; unicode-range loads only the Greek and Latin subsets in use.
+import '@fontsource-variable/noto-serif-display/wght.css';
+import '@fontsource-variable/noto-serif-display/wght-italic.css';
+import '@fontsource-variable/commissioner/wght.css';
+import displayGreek from '@fontsource-variable/noto-serif-display/files/noto-serif-display-greek-wght-normal.woff2?url';
+import bodyGreek from '@fontsource-variable/commissioner/files/commissioner-greek-wght-normal.woff2?url';
 import '../styles/main.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-interface Props { title: string; description: string; type?: 'website' | 'article'; }
-const { title, description, type = 'website' } = Astro.props;
+interface Props { title: string; description: string; type?: 'website' | 'article'; noindex?: boolean; }
+const { title, description, type = 'website', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ld = {
   '@context': 'https://schema.org',
@@ -32,16 +28,19 @@ const ld = {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <link rel="canonical" href={canonical}>
+  {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F6F1EA" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#2A2421" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FBFBF8">
+  <!-- Blocking on purpose: applies the saved theme before first paint (no flash). External file, so CSP script-src self allows it. -->
+  <script is:inline src="/theme.js"></script>
   <meta property="og:locale" content="el_GR">
   <meta property="og:site_name" content="Ελπίδα Ζωής">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content={type}>
-  <meta property="og:url" content={canonical}>
+  {!noindex && <meta property="og:url" content={canonical}>}
+  <link rel="preload" href={displayGreek} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={bodyGreek} as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="/img/Logo-red-Small.png">
   <link rel="sitemap" href="/sitemap-index.xml">
   <script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
