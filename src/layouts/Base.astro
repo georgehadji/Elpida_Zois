@@ -1,0 +1,56 @@
+---
+import '@fontsource/noto-serif-display/greek-300.css';
+import '@fontsource/noto-serif-display/greek-500.css';
+import '@fontsource/noto-serif-display/greek-600.css';
+import '@fontsource/noto-serif-display/greek-300-italic.css';
+import '@fontsource/noto-serif-display/greek-400-italic.css';
+import '@fontsource/noto-serif-display/latin-300.css';
+import '@fontsource/noto-serif-display/latin-500.css';
+import '@fontsource/commissioner/400.css';
+import '@fontsource/commissioner/500.css';
+import '@fontsource/commissioner/600.css';
+import '../styles/main.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title: string; description: string; type?: 'website' | 'article'; }
+const { title, description, type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Ελπίδα Ζωής',
+  url: 'https://elpidazois.com/',
+  logo: 'https://elpidazois.com/img/Logo-red-Small.png',
+  address: { '@type': 'PostalAddress', addressLocality: 'Κομοτηνή', addressCountry: 'GR' },
+};
+---
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F6F1EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2A2421" media="(prefers-color-scheme: dark)">
+  <meta property="og:locale" content="el_GR">
+  <meta property="og:site_name" content="Ελπίδα Ζωής">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content={type}>
+  <meta property="og:url" content={canonical}>
+  <link rel="icon" href="/img/Logo-red-Small.png">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
+  <script>import '../scripts/main.js';</script>
+</head>
+<body>
+  <a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a>
+  <Header />
+  <slot />
+  <Footer />
+</body>
+</html>

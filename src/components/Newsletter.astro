@@ -1,0 +1,43 @@
+
+  <section class="newsletter" aria-labelledby="nl-title">
+    <div class="wrap newsletter__grid">
+      <h2 id="nl-title">Ενημερωθείτε για τις επόμενες αιμοδοσίες.</h2>
+      <form action="/api/newsletter" method="post" class="nl-form" data-module="secure-form" autocomplete="on">
+        <label class="field-label" for="nl-email">Email</label>
+        <div class="nl-row">
+          <input id="nl-email" name="email" type="email" required autocomplete="email" inputmode="email"
+                 maxlength="254" spellcheck="false" autocapitalize="off" placeholder="onoma@example.gr">
+          <button type="submit">Εγγραφή</button>
+        </div>
+
+        <!-- honeypot 1 (after email): invisible to people and assistive tech; bots fill it -->
+        <div class="hp" aria-hidden="true">
+          <label for="nl-ref">Αφήστε το κενό</label>
+          <input id="nl-ref" name="nl_ref" type="text" tabindex="-1" autocomplete="off" value="">
+        </div>
+
+        <label class="consent"><input type="checkbox" name="consent" value="on" required> <span>Συμφωνώ με την <a href="/πολιτική-απορρήτου/">Πολιτική Απορρήτου</a>. Μπορείτε να διαγραφείτε οποτεδήποτε.</span></label>
+
+        <!-- honeypot 2 (after consent) -->
+        <div class="hp" aria-hidden="true">
+          <label for="nl-extra">Αφήστε το κενό</label>
+          <input id="nl-extra" name="nl_extra" type="text" tabindex="-1" autocomplete="off" value="">
+        </div>
+
+        <!-- Turnstile: Cloudflare's privacy-friendly bot check, loaded by scripts/lib/turnstile.js when the form nears the viewport.
+             Test site key (always passes); replace before launch. data-action must match shared/forms/newsletter.js. -->
+        <div class="turnstile" data-turnstile data-sitekey="1x00000000000000000000AA" data-action="newsletter" data-language="el" data-theme="dark"></div>
+
+        <!-- honeypot 3 (after the bot check) -->
+        <div class="hp" aria-hidden="true">
+          <label for="nl-note">Αφήστε το κενό</label>
+          <input id="nl-note" name="nl_note" type="text" tabindex="-1" autocomplete="off" value="">
+        </div>
+
+        <!-- time trap: set by scripts/modules/secure-form.js; server rejects submissions faster than a human can type -->
+        <input type="hidden" name="ts" value="">
+        <noscript><p class="form-status" data-state="error">Η εγγραφή χρειάζεται JavaScript για τον έλεγχο ασφαλείας.</p></noscript>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>

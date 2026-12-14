@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.data.number);
+  const pages = await getCollection('pages');
+  return [
+    ...posts.map((entry, i) => ({
+      params: { slug: entry.id },
+      props: { kind: 'blood' as const, entry, posts, prev: posts[i - 1], next: posts[i + 1] },
+    })),
+    ...pages.map((entry) => ({ params: { slug: entry.id }, props: { kind: 'page' as const, entry, posts: [] as typeof posts } })),
+  ];
+}
+
+const { kind, entry, posts, prev, next } = Astro.props;
+const { Content, remainingHeadings } = await render(entry);
+const d = entry.data;
+const num = (n: number) => String(n).padStart(2, '0');
+const fmt = (date: Date) => date.toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+const description = kind === 'blood' ? d.summary : `${d.title} — Ελπίδα Ζωής, Κομοτηνή.`;
+---
+<Base title={kind === 'blood' ? `${d.title} — Το Αίμα, ${num(d.number)} · Ελπίδα Ζωής` : `${d.title} · Ελπίδα Ζωής`} description={description} type={kind === 'blood' ? 'article' : 'website'}>
+  <main id="content">
+    {kind === 'blood' ? (
+      <article class="article">
+        <header class="article__head wrap">
+          <nav class="crumbs" aria-label="Διαδρομή">
+            <ol><li><a href="/">Αρχική</a></li><li><a href="/#to-aima">Το Αίμα</a></li><li aria-current="page">{d.title}</li></ol>
+          </nav>
+          <div class="article__title">
+            <p class="article__num" aria-hidden="true">{num(d.number)}</p>
+            <div>
+              <p class="kicker">Το Αίμα · Οδηγός {num(d.number)} από {posts.length}</p>
+              <h1>{d.title}</h1>
+              <p class="standfirst">{d.summary}</p>
+            </div>
+          </div>
+          <dl class="meta">
+            <div><dt>Δημοσίευση</dt><dd><time datetime={isoDate(d.published)}>{fmt(d.published)}</time></dd></div>
+            <div><dt>Ενημέρωση</dt><dd><time datetime={isoDate(d.updated)}>{fmt(d.updated)}</time></dd></div>
+            <div><dt>Σειρά</dt><dd>Το Αίμα</dd></div>
+          </dl>
+        </header>
+        <div class="article__layout wrap">
+          <aside class="toc" aria-label="Η σειρά «Το Αίμα»">
+            <details class="toc__details">
+              <summary class="toc__title">Η σειρά · {posts.length} οδηγοί</summary>
+              <ol>
+                {posts.map((p) => (
+                  <li><a href={`/${p.id}/`} aria-current={p.id === entry.id ? 'page' : undefined}><span>{num(p.data.number)}</span>{p.data.title}</a></li>
+                ))}
+              </ol>
+            </details>
+          </aside>
+          <div class="prose">
+            <Content />
+            <footer class="article__foot">
+              <p class="source">Πηγή: Ελπίδα Ζωής, σειρά «Το Αίμα». Το κείμενο έχει ενημερωτικό χαρακτήρα και δεν υποκαθιστά ιατρική συμβουλή.</p>
+              <a class="link-arrow" href="#content">Επιστροφή στην αρχή</a>
+            </footer>
+          </div>
+        </div>
+        <nav class="pager wrap" aria-label="Προηγούμενος και επόμενος οδηγός">
+          {prev && <a class="pager__prev" href={`/${prev.id}/`} rel="prev"><span class="pager__label">← Προηγούμενο · {num(prev.data.number)}</span><span class="pager__title">{prev.data.title}</span></a>}
+          {next && <a class="pager__next" href={`/${next.id}/`} rel="next"><span class="pager__label">Επόμενο · {num(next.data.number)} →</span><span class="pager__title">{next.data.title}</span></a>}
+        </nav>
+      </article>
+      <CtaBand />
+    ) : (
+      <article class="article">
+        <header class="article__head wrap">
+          <div class="article__title"><div><h1>{d.title}</h1></div></div>
+        </header>
+        <div class="article__layout wrap">
+          <div class="prose"><Content /></div>
+        </div>
+      </article>
+    )}
+  </main>
+</Base>

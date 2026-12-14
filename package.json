@@ -2,8 +2,21 @@
   "name": "elpida-zois",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
     "test": "node --test \"shared/**/*.test.js\" \"worker/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1",
+    "turndown": "^7.2.5"
+  },
+  "dependencies": {
+    "@fontsource/commissioner": "^5.3.1",
+    "@fontsource/noto-serif-display": "^5.3.1"
   }
 }

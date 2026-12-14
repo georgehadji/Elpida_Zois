@@ -4,7 +4,7 @@ Vanilla JavaScript, native ES modules, no build step and no runtime dependencies
 Three layers, and each depends only on the one below it:
 
 ```
-prototype/js/   browser: progressive enhancement of static HTML
+src/scripts/   browser: progressive enhancement of static HTML
 worker/         Cloudflare Worker: /api/* endpoints
 shared/         pure rules used by the Worker (and usable in the browser)
 ```
@@ -21,14 +21,14 @@ shared/         pure rules used by the Worker (and usable in the browser)
 | `worker/lib/turnstile.js` | Adapter | Hides the Cloudflare siteverify API behind one function. |
 | `worker/lib/subscribers.js` | Repository | Routes never touch KV. Moving to D1 or a mailing-list API changes one file. |
 | `worker/lib/http.js` | Shared response helper | Every response gets the same security headers. |
-| `prototype/js/main.js` | Registry + lazy loading (dynamic `import()` with IntersectionObserver) | Only the code a page uses is downloaded, and only when its element nears the viewport. The registry is explicit, so markup cannot load arbitrary paths. |
-| `prototype/js/modules/secure-form.js` | Controller + finite state machine | Each UI state maps to one message and one button state. No impossible combinations. |
-| `prototype/js/lib/turnstile.js` | Adapter + lazy singleton | The third-party script loads once, and only when a form needs it. |
-| `prototype/js/lib/http.js` | Thin service function | Same fetch options (timeout, same-origin, no redirects) for every form. |
+| `src/scripts/main.js` | Registry + lazy loading (dynamic `import()` with IntersectionObserver) | Only the code a page uses is downloaded, and only when its element nears the viewport. The registry is explicit, so markup cannot load arbitrary paths. |
+| `src/scripts/modules/secure-form.js` | Controller + finite state machine | Each UI state maps to one message and one button state. No impossible combinations. |
+| `src/scripts/lib/turnstile.js` | Adapter + lazy singleton | The third-party script loads once, and only when a form needs it. |
+| `src/scripts/lib/http.js` | Thin service function | Same fetch options (timeout, same-origin, no redirects) for every form. |
 
 ## CSS
 
-`prototype/css/main.css` declares the layer order and imports one file per layer or component:
+`src/styles/main.css` declares the layer order and imports one file per layer or component:
 
 ```
 @layer reset, tokens, base, layout, components, utilities;
@@ -61,11 +61,17 @@ To add a component: create `css/components/<name>.css` and add one `@import` lin
 4. In the HTML: `data-module="secure-form"`, `.hp` honeypots, a `ts` hidden input, a `[data-turnstile]` container with the same action.
 
 **Add a browser module**
-1. Write `prototype/js/modules/<name>.js` that exports `mount(element)`.
-2. Add one line to the registry in `prototype/js/main.js`.
+1. Write `src/scripts/modules/<name>.js` that exports `mount(element)`.
+2. Add one line to the registry in `src/scripts/main.js`.
 3. Put `data-module="<name>"` on the element.
 
 ## Tests
 
 `npm test` (Node 22+) runs `shared/**/*.test.js` and `worker/**/*.test.js`.
 The Worker tests go through `worker/index.js` with Turnstile and KV stubbed.
+
+## Build (Astro)
+`npm run dev` · `npm run build` (static output in `dist/`) · `npx wrangler deploy` (assets + `/api/*` Worker).
+Content lives in `src/content/{blood,pages}/*.md` (typed in `src/content.config.ts`); `scripts/export-wp.mjs` is the one-off WordPress importer.
+Headers, redirects and robots are in `public/`. CSP ships Report-Only first; enforce after a week of clean reports.
+Open items: contact form + endpoint, real Turnstile key, KV id in `wrangler.toml`, proofread converted Greek text.
