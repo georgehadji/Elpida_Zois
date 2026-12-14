@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ελπίδα Ζωής — 3 κατευθύνσεις σχεδιασμού</title>
+<!-- Preview only: Google Fonts CDN. Production self-hosts the fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,600;1,300&family=Commissioner:wght@400;600&family=Geologica:wght@300;400;600;800&family=Fira+Mono:wght@500&family=Brygada+1918:ital,wght@0,500;0,700;1,500&family=Ysabeau:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #111; color: #eee; font: 15px/1.5 system-ui, sans-serif; }
+  .label { display: flex; align-items: baseline; gap: 1rem; padding: 2.5rem 4vw 1rem; }
+  .label b { font-size: 1.1rem; letter-spacing: .02em; }
+  .label span { color: #999; }
+  .label em { margin-left: auto; font-style: normal; background: #B3141B; color: #fff; padding: .2rem .7rem; border-radius: 99px; font-size: .8rem; }
+  .frame { margin: 0 4vw 3rem; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
+  img.logo { display: block; }
+  a { color: inherit; }
+
+  /* ───────── A. ΤΕΥΧΟΣ — editorial ───────── */
+  .A { background: #F6F1EA; color: #1E1A18; font-family: Commissioner, sans-serif; }
+  .A nav { display: flex; align-items: center; gap: 2rem; padding: 1.2rem 5vw; border-bottom: 1px solid #1E1A18; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+  .A nav .brand { display: flex; align-items: center; gap: .7rem; font: 600 1.05rem "Noto Serif Display", serif; text-transform: none; letter-spacing: 0; margin-right: auto; }
+  .A nav .brand img { width: 30px; height: 30px; }
+  .A nav a { text-decoration: none; }
+  .A nav .cta { border-bottom: 2px solid #B3141B; padding-bottom: 2px; color: #B3141B; font-weight: 600; }
+  .A .hero { display: grid; grid-template-columns: 7fr 5fr; gap: 4vw; padding: 5rem 5vw 4rem; }
+  .A .kicker { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: #B3141B; font-weight: 600; }
+  .A h1 { font: 300 clamp(3rem, 6.4vw, 6.2rem)/.98 "Noto Serif Display", serif; letter-spacing: -.02em; margin: 1.2rem 0 1.6rem; text-wrap: balance; }
+  .A h1 i { color: #B3141B; }
+  .A .lede { font-size: 1.15rem; max-width: 34ch; line-height: 1.6; }
+  .A .lede::first-letter { float: left; font: 600 4.2rem/.8 "Noto Serif Display", serif; color: #B3141B; padding: .35rem .5rem 0 0; }
+  .A aside { border-left: 1px solid #1E1A18; padding-left: 2.2rem; align-self: end; }
+  .A blockquote { margin: 0; font: italic 300 1.9rem/1.25 "Noto Serif Display", serif; }
+  .A cite { display: block; margin-top: 1rem; font: 600 .8rem Commissioner; letter-spacing: .1em; text-transform: uppercase; font-style: normal; }
+  .A .series { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #1E1A18; margin: 0 5vw; }
+  .A .series div { padding: 1.4rem 1.4rem 2.2rem 0; border-right: 1px solid #D9CFC2; }
+  .A .series div + div { padding-left: 1.4rem; }
+  .A .series div:last-child { border-right: 0; }
+  .A .series .n { font: 300 3.4rem/1 "Noto Serif Display", serif; color: #B3141B; }
+  .A .series h3 { font: 600 1.25rem/1.2 "Noto Serif Display", serif; margin: .6rem 0 .3rem; }
+  .A .series p { margin: 0; font-size: .92rem; color: #5b504a; }
+  .A .foot { height: 3rem; }
+
+  /* ───────── B. ΕΡΓΑΣΤΗΡΙΟ — neo-swiss / scientific ───────── */
+  .B { background: #fff; color: #20262B; font-family: Geologica, sans-serif;
+       background-image: linear-gradient(to right, #EEF1F3 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+  .B nav { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; padding: 1.1rem 0; border-bottom: 1px solid #20262B; font-size: .88rem; background: #fff; }
+  .B nav .brand { grid-column: 1 / 5; padding-left: 2rem; display: flex; gap: .8rem; align-items: center; font-weight: 800; letter-spacing: -.01em; }
+  .B nav .brand img { width: 28px; height: 28px; }
+  .B nav .links { grid-column: 6 / 13; display: flex; gap: 2rem; justify-content: flex-end; padding-right: 2rem; }
+  .B nav .links a { text-decoration: none; }
+  .B nav .links .cta { background: #C41C1F; color: #fff; padding: .45rem .9rem; font-weight: 600; }
+  .B .hero { display: grid; grid-template-columns: repeat(12, 1fr); padding: 4rem 0 4rem; }
+  .B .hero .text { grid-column: 2 / 7; }
+  .B .mono { font-family: "Fira Mono", monospace; font-size: .78rem; letter-spacing: .04em; color: #6B7680; }
+  .B h1 { font: 800 clamp(2.6rem, 5vw, 4.8rem)/.98 Geologica; letter-spacing: -.035em; margin: 1rem 0 1.4rem; }
+  .B h1 span { color: #C41C1F; }
+  .B .text p { font-weight: 300; font-size: 1.1rem; max-width: 38ch; line-height: 1.6; }
+  .B .annot { display: flex; gap: .6rem; align-items: center; margin-top: 2rem; }
+  .B .annot::before { content: ""; width: 3rem; height: 1px; background: #20262B; }
+  .B .tool { grid-column: 8 / 12; border: 1px solid #20262B; background: #fff; padding: 1.4rem; }
+  .B .tool h2 { font: 600 1rem Geologica; margin: .4rem 0 1rem; }
+  .B .types { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-bottom: 1.2rem; }
+  .B .types button { font: 500 1rem "Fira Mono", monospace; padding: .7rem 0; border: 1px solid #C9D1D7; background: #fff; color: #20262B; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+  .B .types button:hover { border-color: #20262B; }
+  .B .types button[aria-pressed="true"] { background: #20262B; color: #fff; border-color: #20262B; }
+  .B .row { display: grid; grid-template-columns: 7rem 1fr; gap: .6rem; padding: .6rem 0; border-top: 1px solid #E7EBEE; font-size: .85rem; align-items: center; }
+  .B .chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .B .chips span { font: 500 .78rem "Fira Mono", monospace; padding: .2rem .45rem; background: #E7EBEE; }
+  .B .chips span.on { background: #C41C1F; color: #fff; }
+  .B .stats { display: grid; grid-template-columns: repeat(12, 1fr); border-top: 1px solid #20262B; }
+  .B .stats div { grid-column: span 3; padding: 1.4rem 2rem 2rem; border-right: 1px solid #E7EBEE; }
+  .B .stats b { display: block; font: 300 2.6rem/1 Geologica; letter-spacing: -.03em; }
+
+  /* ───────── C. ΓΡΑΜΜΗ ΖΩΗΣ — monoline warmth ───────── */
+  .C { --red: #B3141B; --deep: #7A0D12; --cream: #FBF5EE; --ink: #231B1B; --blush: #F3D9D6;
+       background: var(--cream); color: var(--ink); font-family: Ysabeau, sans-serif; position: relative; isolation: isolate; }
+  .C::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .05; pointer-events: none;
+       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .C nav { display: flex; align-items: center; gap: 2rem; padding: 1.3rem 5vw; font-size: .98rem; font-weight: 600; }
+  .C nav .brand { display: flex; align-items: center; gap: .8rem; font: 700 1.2rem "Brygada 1918", serif; margin-right: auto; }
+  .C nav .brand img { width: 40px; height: 40px; border-radius: 50%; }
+  .C nav a { text-decoration: none; }
+  .C nav .cta { background: var(--red); color: #fff; padding: .7rem 1.4rem; border-radius: 99px; transition: translate .2s, background .2s; }
+  .C nav .cta:hover { background: var(--deep); translate: 0 -2px; }
+  .C .hero { position: relative; display: grid; grid-template-columns: 6fr 5fr; gap: 3vw; align-items: center; padding: 3rem 5vw 5rem; }
+  .C .hero > .text > * { animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
+  .C .hero > .text > :nth-child(2) { animation-delay: .08s; }
+  .C .hero > .text > :nth-child(3) { animation-delay: .16s; }
+  .C .hero > .text > :nth-child(4) { animation-delay: .24s; }
+  .C .eyebrow { font-weight: 600; color: var(--red); letter-spacing: .02em; }
+  .C h1 { font: 700 clamp(3rem, 6vw, 5.6rem)/1 "Brygada 1918", serif; letter-spacing: -.02em; margin: .8rem 0 1.4rem; text-wrap: balance; }
+  .C h1 em { font-weight: 500; color: var(--red); }
+  .C .hero p { font-size: 1.22rem; line-height: 1.6; max-width: 36ch; margin: 0 0 2rem; }
+  .C .btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .C .btn { display: inline-flex; align-items: center; gap: .6rem; padding: .95rem 1.7rem; border-radius: 99px; font-weight: 600; text-decoration: none; transition: translate .2s cubic-bezier(.22,1,.36,1), box-shadow .2s; }
+  .C .btn.primary { background: var(--red); color: #fff; box-shadow: 0 10px 24px rgb(122 13 18 / .25); }
+  .C .btn.primary:hover { translate: 0 -2px; box-shadow: 0 16px 30px rgb(122 13 18 / .3); }
+  .C .btn.ghost { border: 2px solid var(--ink); }
+  .C .disc { position: relative; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--red);
+             box-shadow: 0 40px 80px rgb(122 13 18 / .28); animation: rise 1s .1s cubic-bezier(.22,1,.36,1) both; }
+  .C .disc img { width: 100%; height: 100%; object-fit: cover; }
+  .C .lifeline { position: absolute; left: 0; right: 0; bottom: -2rem; width: 100%; height: 14rem; pointer-events: none; z-index: 1; }
+  .C .lifeline path { fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.4s .4s cubic-bezier(.65,0,.35,1) forwards; }
+  .C .band { position: relative; background: radial-gradient(circle at 18% 0%, #C8262C, transparent 55%), var(--red); color: #fff; padding: 5rem 5vw 4.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+  .C .band svg { width: 52px; height: 52px; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .C .band h3 { font: 700 1.6rem/1.15 "Brygada 1918", serif; margin: 1rem 0 .5rem; }
+  .C .band p { margin: 0; opacity: .9; line-height: 1.55; max-width: 30ch; }
+  .C .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; padding: 4rem 5vw 4.5rem; }
+  .C .card { background: #fff; border-radius: 18px; padding: 1.6rem; text-decoration: none; transition: translate .25s cubic-bezier(.22,1,.36,1), box-shadow .25s; }
+  .C .card:hover { translate: 0 -4px; box-shadow: 0 18px 36px rgb(122 13 18 / .14); }
+  .C .card svg { width: 40px; height: 40px; stroke: var(--red); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .C .card small { display: block; margin-top: 1.2rem; color: var(--red); font-weight: 600; }
+  .C .card h4 { font: 700 1.25rem/1.2 "Brygada 1918", serif; margin: .3rem 0 0; }
+
+  :focus-visible { outline: 3px solid #B3141B; outline-offset: 3px; }
+  @keyframes rise { from { opacity: 0; translate: 0 1.25rem; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } .C .lifeline path { stroke-dashoffset: 0; } }
+  @media (max-width: 860px) {
+    .A .hero, .C .hero { grid-template-columns: 1fr; }
+    .A .series, .C .cards, .C .band { grid-template-columns: 1fr 1fr; }
+    .B .hero .text, .B .tool { grid-column: 2 / 12; } .B .tool { margin-top: 2rem; }
+    .A nav a:not(.cta), .C nav a:not(.cta), .B nav .links a:not(.cta) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═════════════ A ═════════════ -->
+<div class="label"><b>A · «Τεύχος»</b><span>Editorial / magazine — Noto Serif Display + Commissioner</span></div>
+<section class="frame A" aria-label="Κατεύθυνση A">
+  <nav>
+    <span class="brand"><img class="logo" src="uploads/2023/12/Logo-red-Small.png" alt="">Ελπίδα Ζωής</span>
+    <a href="#">Το Σωματείο</a><a href="#">Το Αίμα</a><a href="#">Αρχεία</a><a href="#">Επικοινωνία</a>
+    <a class="cta" href="#">Γίνε μέλος →</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <div class="kicker">Σωματείο εθελοντών αιμοδοτών · Κομοτηνή</div>
+      <h1>Δίνουμε αίμα.<br><i>Δίνουμε ελπίδα.</i></h1>
+      <p class="lede">Ένα σωματείο αιμοληπτών, εθελοντών αιμοδοτών, αιμοπεταλιοδοτών και δωρητών μυελού των οστών. Γνωρίστε μας, μάθετε για το αίμα και γίνετε μέλος.</p>
+    </div>
+    <aside>
+      <blockquote>«Εγώ είμαι ώριμο τέκνο της ανάγκης…»</blockquote>
+      <cite>Κώστας Βάρναλης</cite>
+    </aside>
+  </div>
+  <div class="series">
+    <div><div class="n">01</div><h3>Η σύσταση του αίματος</h3><p>Από τι αποτελείται και πώς λειτουργεί.</p></div>
+    <div><div class="n">02</div><h3>Το πλάσμα</h3><p>Το υγρό μέρος που μεταφέρει τα πάντα.</p></div>
+    <div><div class="n">03</div><h3>Τα ερυθρά αιμοσφαίρια</h3><p>Οι μεταφορείς του οξυγόνου.</p></div>
+    <div><div class="n">04</div><h3>Τα αιμοπετάλια</h3><p>Η πρώτη γραμμή στην πήξη.</p></div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- ═════════════ B ═════════════ -->
+<div class="label"><b>B · «Εργαστήριο»</b><span>Neo-Swiss / scientific — Geologica + Fira Mono · try the checker</span></div>
+<section class="frame B" aria-label="Κατεύθυνση B">
+  <nav>
+    <span class="brand"><img class="logo" src="uploads/2023/12/Logo-red-Small.png" alt="">ΕΛΠΙΔΑ ΖΩΗΣ</span>
+    <span class="links"><a href="#">Σωματείο</a><a href="#">Το Αίμα</a><a href="#">Αρχεία</a><a href="#">Επικοινωνία</a><a class="cta" href="#">Γίνε μέλος</a></span>
+  </nav>
+  <div class="hero">
+    <div class="text">
+      <div class="mono">ΣΩΜΑΤΕΙΟ ΑΙΜΟΔΟΣΙΑΣ / ΕΤ. 2023 / ΚΟΜΟΤΗΝΗ</div>
+      <h1>Το αίμα,<br><span>με ακρίβεια.</span></h1>
+      <p>Τεκμηριωμένη ενημέρωση για το αίμα, την αιμοδοσία και τη συμβατότητα — και ένα σωματείο ανοιχτό σε όλους.</p>
+      <div class="annot mono">11 οδηγοί · 4 έγγραφα · ανοιχτή εγγραφή</div>
+    </div>
+    <div class="tool" role="group" aria-label="Έλεγχος συμβατότητας">
+      <div class="mono">ΕΡΓΑΛΕΙΟ / ΣΥΜΒΑΤΟΤΗΤΑ ΕΡΥΘΡΩΝ</div>
+      <h2>Ποια είναι η ομάδα αίματός σας;</h2>
+      <div class="types"></div>
+      <div class="row"><span>Μπορείτε να δώσετε σε</span><div class="chips" id="give" aria-live="polite"></div></div>
+      <div class="row"><span>Μπορείτε να λάβετε από</span><div class="chips" id="get" aria-live="polite"></div></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div><b>8</b><span class="mono">ΟΜΑΔΕΣ ΑΙΜΑΤΟΣ</span></div>
+    <div><b>O−</b><span class="mono">ΠΑΓΚΟΣΜΙΟΣ ΔΟΤΗΣ</span></div>
+    <div><b>AB+</b><span class="mono">ΠΑΓΚΟΣΜΙΟΣ ΛΗΠΤΗΣ</span></div>
+    <div><b>11</b><span class="mono">ΟΔΗΓΟΙ ΓΙΑ ΤΟ ΑΙΜΑ</span></div>
+  </div>
+</section>
+
+<!-- ═════════════ C ═════════════ -->
+<div class="label"><b>C · «Γραμμή Ζωής»</b><span>Monoline warmth — Brygada 1918 + Ysabeau</span><em>Προτεινόμενη</em></div>
+<section class="frame C" aria-label="Κατεύθυνση C">
+  <nav>
+    <span class="brand"><img class="logo" src="uploads/2023/12/Logo-red-Small.png" alt="">Ελπίδα Ζωής</span>
+    <a href="#">Το Σωματείο</a><a href="#">Το Αίμα</a><a href="#">Αρχεία</a><a href="#">Επικοινωνία</a>
+    <a class="cta" href="#">Γίνε μέλος</a>
+  </nav>
+  <div class="hero">
+    <div class="text">
+      <div class="eyebrow">Σωματείο εθελοντών αιμοδοτών</div>
+      <h1>Μια γραμμή που <em>ενώνει</em> ζωές.</h1>
+      <p>Αιμοδότες, αιμολήπτες, αιμοπεταλιοδότες και δωρητές μυελού των οστών — μαζί, από την Κομοτηνή.</p>
+      <div class="btns"><a class="btn primary" href="#">Γίνε μέλος <span aria-hidden="true">→</span></a><a class="btn ghost" href="#">Μάθε για το αίμα</a></div>
+    </div>
+    <div class="disc"><img src="uploads/2023/12/Logo-red-Small.png" alt="Το σήμα της Ελπίδας Ζωής: χέρια που κρατούν μια σταγόνα με καρδιά"></div>
+    <svg class="lifeline" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+      <path pathLength="1" d="M0 110 C 120 110, 160 40, 260 60 S 420 130, 520 90 S 640 20, 700 60 C 740 85, 760 120, 820 110 S 940 70, 1000 80"/>
+    </svg>
+  </div>
+  <div class="band">
+    <div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>
+      <h3>Δίνουμε αίμα</h3><p>Οργανώνουμε εθελοντικές αιμοδοσίες και στηρίζουμε κάθε αιμοδότη.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7 2.2c0 5.2-7 9.6-7 9.6Z"/></svg>
+      <h3>Στηρίζουμε</h3><p>Αιμολήπτες και οικογένειες βρίσκουν δίπλα τους ανθρώπους.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>
+      <h3>Ενημερώνουμε</h3><p>Τεκμηριωμένοι οδηγοί για το αίμα και την αιμοδοσία.</p>
+    </div>
+  </div>
+  <div class="cards">
+    <a class="card" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/></svg><small>01</small><h4>Η σύσταση του αίματος</h4></a>
+    <a class="card" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v3l-1 1v11a3 3 0 0 1-6 0V7L8 6z"/><path d="M9 12h6"/></svg><small>02</small><h4>Το πλάσμα</h4></a>
+    <a class="card" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="6"/><ellipse cx="12" cy="12" rx="3.5" ry="2.2"/></svg><small>03</small><h4>Τα ερυθρά αιμοσφαίρια</h4></a>
+    <a class="card" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="2.5"/><circle cx="15.5" cy="8" r="1.8"/><circle cx="14" cy="15.5" r="3"/><circle cx="7.5" cy="16" r="1.5"/></svg><small>04</small><h4>Τα αιμοπετάλια</h4></a>
+  </div>
+</section>
+
+<script>
+  // Direction B demo: red-cell compatibility (who can donate to whom).
+  const TYPES = ['O−','O+','A−','A+','B−','B+','AB−','AB+'];
+  const parse = t => ({ abo: t.slice(0, -1), rh: t.endsWith('+') });
+  const aboOk = (d, r) => d === 'O' || d === r || r === 'AB';
+  const canGive = (d, r) => { const a = parse(d), b = parse(r); return aboOk(a.abo, b.abo) && (!a.rh || b.rh); };
+  const chip = (t, on) => { const s = document.createElement('span'); s.textContent = t; if (on) s.className = 'on'; return s; };
+  const types = document.querySelector('.B .types');
+  const render = sel => {
+    for (const b of types.children) b.setAttribute('aria-pressed', String(b.textContent === sel));
+    document.getElementById('give').replaceChildren(...TYPES.map(t => chip(t, canGive(sel, t))));
+    document.getElementById('get').replaceChildren(...TYPES.map(t => chip(t, canGive(t, sel))));
+  };
+  for (const t of TYPES) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+    b.addEventListener('click', () => render(t)); types.append(b);
+  }
+  render('O+');
+  // self-check against known facts
+  console.assert(TYPES.every(t => canGive('O−', t)), 'O− gives to all');
+  console.assert(TYPES.every(t => canGive(t, 'AB+')), 'AB+ receives from all');
+  console.assert(!canGive('A+', 'O+') && !canGive('B−', 'A−'), 'incompatibles rejected');
+</script>
+</body>
+</html>
