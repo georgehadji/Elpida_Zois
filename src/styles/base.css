@@ -4,6 +4,10 @@
 html {
   scroll-padding-block-start: var(--ui-sticky-offset);
   scrollbar-gutter: stable;
+  /* A red thumb on the gauze track: the brand red as a thin line of blood down the edge.
+     Accent (not fill) red, so the thumb keeps ≥ 3:1 against the track in dark mode too.
+     Inherited, so the table scrollers match. */
+  scrollbar-color: var(--color-accent) var(--color-surface-sunken);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

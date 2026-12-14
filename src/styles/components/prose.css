@@ -74,7 +74,7 @@
   }
 }
 
-.table-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.table-scroll { overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; }
 
 /* Pull quote: breaks out of the text column on wide pages. */
 .pullquote {
