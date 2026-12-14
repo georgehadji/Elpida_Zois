@@ -167,11 +167,10 @@
 /* Lock page scroll while the mobile menu is open: :has() instead of a JS class. */
 html:has(#site-nav:popover-open) { overflow: hidden; }
 
-/* Theme switch in the top bar: a toggle button (aria-pressed = dark theme on). Shown by public/theme.js, so it never appears without JavaScript. */
+/* Theme switch in the top bar. It names the theme it switches to: a moon and «Σκούρο θέμα» in light,
+   a sun and «Ανοιχτό θέμα» in dark. The other half is display: none, so screen readers hear one name.
+   Shown by public/theme.js, so it never appears without JavaScript. */
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
   min-block-size: 24px;
   padding: 0;
   border: 0;
@@ -180,19 +179,29 @@ html:has(#site-nav:popover-open) { overflow: hidden; }
   color: inherit;
   cursor: pointer;
 
-  &::before {
-    content: "";
-    inline-size: .8em;
-    block-size: .8em;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+  & > span { display: inline-flex; align-items: center; gap: .4rem; }
+  & svg {
+    inline-size: 1.05em;
+    block-size: 1.05em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     transition: rotate .45s var(--ease-out);
   }
-  &[aria-pressed="true"]::before { rotate: 180deg; } /* the filled half turns over: the visible pressed state */
-  &:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: .2em; }
+  &:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    & svg { rotate: -20deg; }
+  }
   &[hidden] { display: none; }
 }
+
+.theme-toggle__to-light,
+:root[data-theme="dark"] .theme-toggle__to-dark { display: none !important; }
+:root[data-theme="dark"] .theme-toggle__to-light { display: inline-flex !important; }
 
 /* Once content scrolls under the sticky masthead, a soft shadow separates the two. Scroll-driven, no JavaScript. */
 @supports (animation-timeline: scroll()) {

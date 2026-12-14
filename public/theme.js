@@ -11,7 +11,6 @@
     if (dark) root.dataset.theme = 'dark';
     else delete root.dataset.theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? COLORS.dark : COLORS.light);
-    document.querySelector('.theme-toggle')?.setAttribute('aria-pressed', String(dark));
   };
 
   apply(read());
