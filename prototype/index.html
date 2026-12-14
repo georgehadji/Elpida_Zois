@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; form-action 'self'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Ελπίδα Ζωής — Σωματείο εθελοντών αιμοδοτών · Κομοτηνή</title>
 <meta name="description" content="Σωματείο αιμοληπτών, εθελοντών αιμοδοτών, αιμοπεταλιοδοτών και δωρητών μυελού των οστών, με έδρα την Κομοτηνή. Οδηγοί για το αίμα, έγγραφα και εγγραφή μελών.">
 <meta name="theme-color" content="#F6F1EA">
@@ -15,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,500;0,600;1,300;1,400&family=Commissioner:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="forms.js" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a>
@@ -84,7 +88,7 @@
       <li><a href="/η-αιμοσφαιρίνη/"><span class="n">04</span><h3>Η αιμοσφαιρίνη</h3><p>Η πρωτεΐνη που δεσμεύει το οξυγόνο.</p></a></li>
       <li><a href="/τα-λευκά-αιμοσφαίρια/"><span class="n">05</span><h3>Τα λευκά αιμοσφαίρια</h3><p>Η άμυνα του οργανισμού απέναντι στις λοιμώξεις.</p></a></li>
       <li><a href="/τα-αιμοπετάλια/"><span class="n">06</span><h3>Τα αιμοπετάλια</h3><p>Τα κύτταρα που σταματούν την αιμορραγία.</p></a></li>
-      <li><a href="/ομάδες-αίματος/"><span class="n">07</span><h3>Ομάδες αίματος</h3><p>Το σύστημα ABO και ο παράγοντας Rhesus.</p></a></li>
+      <li><a href="article.html"><span class="n">07</span><h3>Ομάδες αίματος</h3><p>Το σύστημα ABO και ο παράγοντας Rhesus.</p></a></li>
       <li><a href="/συμβατότητα-ομάδων-αίματος/"><span class="n">08</span><h3>Συμβατότητα ομάδων</h3><p>Ποιος μπορεί να δώσει αίμα σε ποιον.</p></a></li>
       <li><a href="/συμβατότητα-πλάσματος/"><span class="n">09</span><h3>Συμβατότητα πλάσματος</h3><p>Οι κανόνες για τη μετάγγιση πλάσματος.</p></a></li>
       <li><a href="/για-τον-αιμοδότη/"><span class="n">10</span><h3>Για τον αιμοδότη</h3><p>Τι να γνωρίζετε πριν και μετά την αιμοδοσία.</p></a></li>
@@ -160,14 +164,41 @@
   <section class="newsletter" aria-labelledby="nl-title">
     <div class="wrap newsletter__grid">
       <h2 id="nl-title">Ενημερωθείτε για τις επόμενες αιμοδοσίες.</h2>
-      <form action="/api/newsletter" method="post" class="nl-form">
-        <label for="nl-email">Email</label>
+      <form action="/api/newsletter" method="post" class="nl-form" data-enhance autocomplete="on">
+        <label class="field-label" for="nl-email">Email</label>
         <div class="nl-row">
-          <input id="nl-email" name="email" type="email" required autocomplete="email" maxlength="254" placeholder="onoma@example.gr">
+          <input id="nl-email" name="email" type="email" required autocomplete="email" inputmode="email"
+                 maxlength="254" spellcheck="false" autocapitalize="off" placeholder="onoma@example.gr">
           <button type="submit">Εγγραφή</button>
         </div>
-        <div hidden><label>Μην συμπληρώσετε <input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label class="consent"><input type="checkbox" name="consent" required> <span>Συμφωνώ με την <a href="/πολιτική-απορρήτου/">Πολιτική Απορρήτου</a>. Μπορείτε να διαγραφείτε οποτεδήποτε.</span></label>
+
+        <!-- honeypot 1 (after email): invisible to people and assistive tech; bots fill it -->
+        <div class="hp" aria-hidden="true">
+          <label for="nl-ref">Αφήστε το κενό</label>
+          <input id="nl-ref" name="nl_ref" type="text" tabindex="-1" autocomplete="off" value="">
+        </div>
+
+        <label class="consent"><input type="checkbox" name="consent" value="on" required> <span>Συμφωνώ με την <a href="/πολιτική-απορρήτου/">Πολιτική Απορρήτου</a>. Μπορείτε να διαγραφείτε οποτεδήποτε.</span></label>
+
+        <!-- honeypot 2 (after consent) -->
+        <div class="hp" aria-hidden="true">
+          <label for="nl-extra">Αφήστε το κενό</label>
+          <input id="nl-extra" name="nl_extra" type="text" tabindex="-1" autocomplete="off" value="">
+        </div>
+
+        <!-- Turnstile: Cloudflare's privacy-friendly bot check. Test site key (always passes); replace before launch. -->
+        <div class="cf-turnstile turnstile" data-sitekey="1x00000000000000000000AA" data-action="newsletter" data-language="el" data-theme="dark" data-size="flexible"></div>
+
+        <!-- honeypot 3 (after the bot check) -->
+        <div class="hp" aria-hidden="true">
+          <label for="nl-note">Αφήστε το κενό</label>
+          <input id="nl-note" name="nl_note" type="text" tabindex="-1" autocomplete="off" value="">
+        </div>
+
+        <!-- time trap: set by forms.js; server rejects submissions faster than a human can type -->
+        <input type="hidden" name="ts" value="">
+        <noscript><p class="form-status" data-state="error">Η εγγραφή χρειάζεται JavaScript για τον έλεγχο ασφαλείας.</p></noscript>
+        <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
