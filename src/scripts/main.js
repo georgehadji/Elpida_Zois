@@ -6,6 +6,7 @@
 // The registry is explicit on purpose: a data attribute can never make the page load an arbitrary path.
 
 const registry = Object.freeze({
+  copy: () => import('./modules/copy.js'),
   'secure-form': () => import('./modules/secure-form.js'),
   'site-nav': () => import('./modules/site-nav.js'),
 });

@@ -6,6 +6,10 @@ import Compatibility from '../components/Compatibility.astro';
 import { Picture } from 'astro:assets';
 import donors from '../assets/2-Donors-Large.webp';
 const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.data.number);
+// Membership details, from the association's announcement. Same values in src/content/pages/εγγραφή.md.
+const EMAIL = 'elpidazois2023@gmail.com';
+const IBAN = 'GR74 0172 3530 0053 5311 0189 344';
+const ACCOUNT = '5353110189344';
 ---
 <Base title="Ελπίδα Ζωής — Σωματείο εθελοντών αιμοδοτών στην Κομοτηνή" description="Σωματείο αιμοληπτών, εθελοντών αιμοδοτών, αιμοπεταλιοδοτών και δωρητών μυελού των οστών, με έδρα την Κομοτηνή. Οδηγοί για το αίμα, έγγραφα και εγγραφή μελών.">
 <main id="content">
@@ -68,23 +72,49 @@ const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.da
       <h2 id="melos-title">Γίνε μέλος</h2>
     </header>
     <div class="join">
-      <p class="join__statement">Ποιοι μπορούν <br>να γίνουν μέλη;<br><strong>Όλοι, ανεξαιρέτως.</strong></p>
-      <ol class="steps">
-        <li>
-          <h3>Κατεβάστε την αίτηση</h3>
-          <p>Ένα σύντομο έντυπο εγγραφής.</p>
-          <a class="file" href="/files/Αίτηση_Εγγραφής.docx" download>Αίτηση εγγραφής <span>DOCX, 13 KB</span></a>
-        </li>
-        <li>
-          <h3>Συμπληρώστε τη</h3>
-          <p>Ως εθελοντής αιμοδότης, ως υποψήφιος λήπτης ή και τα δύο.</p>
-        </li>
-        <li>
-          <h3>Στείλτε τη σε εμάς</h3>
-          <p>Μέσω της σελίδας επικοινωνίας. Θα σας απαντήσουμε το συντομότερο.</p>
-          <a class="link-cta" href="/επικοινωνία/">Επικοινωνία</a>
-        </li>
-      </ol>
+      <div>
+        <p class="join__statement">Ποιοι μπορούν <br>να γίνουν μέλη;<br><strong>Όλοι οι άνθρωποι.</strong></p>
+        <ul class="join__terms">
+          <li>Οι ανεμβολίαστοι, ως εθελοντές αιμοδότες και ως λήπτες αίματος.</li>
+          <li>Οι εμβολιασμένοι, ως λήπτες αίματος.</li>
+        </ul>
+      </div>
+      <div>
+        <ol class="steps">
+          <li>
+            <h3>Συμπληρώστε την αίτηση</h3>
+            <p>Ηλεκτρονικά ή με το χέρι. Εκτυπώστε τη, υπογράψτε τη και σκανάρετέ τη.</p>
+            <a class="file" href="/files/Αίτηση_Εγγραφής.docx" download>Αίτηση εγγραφής <span>DOCX, 13 KB</span></a>
+          </li>
+          <li>
+            <h3>Καταθέστε τη συνδρομή</h3>
+            <p>10&nbsp;€ τον χρόνο, στον λογαριασμό «ΕΛΠΙΔΑ ΖΩΗΣ» της Τράπεζας Πειραιώς.</p>
+            <dl class="bank">
+              <div data-module="copy">
+                <dt>IBAN</dt>
+                <dd><span data-copy-text>{IBAN}</span> <button type="button" hidden>Αντιγραφή</button></dd>
+              </div>
+              <div>
+                <dt>Αριθμός λογαριασμού</dt>
+                <dd>{ACCOUNT}</dd>
+              </div>
+            </dl>
+          </li>
+          <li>
+            <h3>Στείλτε τα στο email μας</h3>
+            <p>Την αίτηση και το αποδεικτικό κατάθεσης μαζί, στο ίδιο email, για να τα διασταυρώσουμε.</p>
+            <a class="link-cta" href={`mailto:${EMAIL}?subject=${encodeURIComponent('Αίτηση μέλους')}`}>{EMAIL}</a>
+          </li>
+          <li>
+            <h3>Εγκρίνεται από το Δ.Σ.</h3>
+            <p>Όταν τακτοποιηθεί η κατάθεση, το Διοικητικό Συμβούλιο εγκρίνει την αίτηση και γράφει τα στοιχεία σας στο βιβλίο μελών.</p>
+          </li>
+        </ol>
+        <aside class="join__renew" aria-labelledby="renew-title">
+          <h3 id="renew-title">Γραφτήκατε το 2026;</h3>
+          <p>Δεν στέλνετε νέα αίτηση. Καταθέτετε τη συνδρομή των 10&nbsp;€ και στέλνετε το αποδεικτικό στο <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Συνδρομή μέλους')}`}>{EMAIL}</a>. Γράψτε στο email ότι γραφτήκατε το 2026 και το ονοματεπώνυμο της αίτησής σας.</p>
+        </aside>
+      </div>
     </div>
   </section>
 
