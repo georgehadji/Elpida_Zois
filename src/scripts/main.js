@@ -7,6 +7,7 @@
 
 const registry = Object.freeze({
   'secure-form': () => import('./modules/secure-form.js'),
+  'site-nav': () => import('./modules/site-nav.js'),
 });
 
 function mount(el) {

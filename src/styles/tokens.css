@@ -72,7 +72,7 @@
   --ui-gutter: clamp(1.125rem, .5rem + 3.5vw, 4rem);
   --ui-max: 84rem;
   --ui-measure: 64ch;
-  --ui-sticky-offset: 5.5rem;
+  --ui-sticky-offset: 7.5rem; /* ≥ masthead height (≈ 6.8rem with the top bar), so anchors and focus land below it */
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 

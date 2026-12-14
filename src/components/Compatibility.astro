@@ -36,14 +36,16 @@ const answer = (g: string) => {
     ))}
   </fieldset>
 
-  <div class="compat__answers">
+  <!-- Live region: the chosen answer is read out when it appears. The sentence carries the whole answer;
+       the bag rows repeat it visually by colour only, so they are hidden from assistive tech. -->
+  <div class="compat__answers" aria-live="polite">
     <p class="compat__hint">Επιλέξτε μια ομάδα για να δείτε την απάντηση.</p>
     {GROUPS.map((g, i) => {
       const a = answer(g);
       return (
         <div class="compat__answer" data-for={ID[i]}>
           <p class="compat__text">{a.text}</p>
-          <dl>
+          <dl aria-hidden="true">
             <div><dt>Δίνετε σε</dt><dd>{GROUPS.map((r) => <span class="bag" data-tone={tone(r)} data-ok={a.give.includes(r) ? '' : undefined}>{r}</span>)}</dd></div>
             <div><dt>Λαμβάνετε από</dt><dd>{GROUPS.map((d) => <span class="bag" data-tone={tone(d)} data-ok={a.get.includes(d) ? '' : undefined}>{d}</span>)}</dd></div>
           </dl>
