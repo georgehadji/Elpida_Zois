@@ -24,7 +24,7 @@ const updatedText = updated.toLocaleDateString('el-GR', { day: 'numeric', month:
         <ul class="glance__list">
           <li><strong>Χωρίς διαφημίσεις και στατιστικά παρακολούθησης.</strong> Δεν χρησιμοποιούμε Google Analytics, pixel κοινωνικών δικτύων ή παρόμοια εργαλεία.</li>
           <li><strong>Χωρίς cookies παρακολούθησης.</strong> Γι’ αυτό δεν θα δείτε αναδυόμενο παράθυρο για cookies.</li>
-          <li><strong>Το email σας μόνο αν εγγραφείτε.</strong> Το χρησιμοποιούμε μόνο για τα νέα του σωματείου και δεν το δίνουμε σε κανέναν.</li>
+          <li><strong>Τα στοιχεία σας μόνο αν μας τα δώσετε.</strong> Το email της εγγραφής χρησιμοποιείται μόνο για τα νέα του σωματείου και τα μηνύματα της φόρμας μόνο για να σας απαντήσουμε. Δεν τα δίνουμε σε κανέναν.</li>
           <li><strong>Διαγραφή όποτε θέλετε.</strong> Ένα μήνυμα ή ένα τηλεφώνημα αρκεί.</li>
         </ul>
       </div>
@@ -47,6 +47,7 @@ const updatedText = updated.toLocaleDateString('el-GR', { day: 'numeric', month:
               <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Πότε</th><th scope="col" role="columnheader">Τι</th><th scope="col" role="columnheader">Γιατί</th><th scope="col" role="columnheader">Για πόσο</th></tr></thead>
               <tbody role="rowgroup">
                 <tr role="row"><th scope="row" role="rowheader">Εγγραφή στα νέα</th><td role="cell" data-label="Τι">Email και ημερομηνία συγκατάθεσης</td><td role="cell" data-label="Γιατί">Για να σας στέλνουμε νέα και ανακοινώσεις αιμοδοσίας. Βάση: η συγκατάθεσή σας</td><td role="cell" data-label="Για πόσο">Μέχρι να ζητήσετε διαγραφή</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Φόρμα επικοινωνίας</th><td role="cell" data-label="Τι">Όνομα, email και το μήνυμά σας</td><td role="cell" data-label="Γιατί">Για να σας απαντήσουμε. Βάση: το αίτημά σας</td><td role="cell" data-label="Για πόσο">Όσο χρειάζεται για την επικοινωνία</td></tr>
                 <tr role="row"><th scope="row" role="rowheader">Αποστολή της φόρμας</th><td role="cell" data-label="Τι">Διεύθυνση IP και στοιχεία του περιηγητή, μέσω Cloudflare Turnstile</td><td role="cell" data-label="Γιατί">Για να ξεχωρίσουμε ανθρώπους από αυτόματα προγράμματα. Βάση: το έννομο συμφέρον μας να προστατεύσουμε τη φόρμα</td><td role="cell" data-label="Για πόσο">Όσο χρειάζεται για τον έλεγχο</td></tr>
                 <tr role="row"><th scope="row" role="rowheader">Όριο αποστολών</th><td role="cell" data-label="Τι">Κρυπτογραφικό αποτύπωμα της IP, όχι η ίδια η IP</td><td role="cell" data-label="Γιατί">Για να σταματάμε μαζικές αποστολές. Βάση: έννομο συμφέρον</td><td role="cell" data-label="Για πόσο">Ένα λεπτό ενεργό· μετά δεν σημαίνει τίποτα</td></tr>
                 <tr role="row"><th scope="row" role="rowheader">Κάθε επίσκεψη</th><td role="cell" data-label="Τι">Αρχεία καταγραφής του διακομιστή (IP, ώρα, σελίδα)</td><td role="cell" data-label="Γιατί">Για την ασφάλεια και τη λειτουργία του ιστοτόπου. Βάση: έννομο συμφέρον</td><td role="cell" data-label="Για πόσο">Όσο ορίζει ο πάροχος φιλοξενίας</td></tr>
@@ -63,6 +64,13 @@ const updatedText = updated.toLocaleDateString('el-GR', { day: 'numeric', month:
       <div class="split__body">
         <p>Όταν εγγράφεστε, το email σας αποθηκεύεται στον διακομιστή μας, σε φάκελο που δεν είναι προσβάσιμος από το διαδίκτυο. Δεν το πουλάμε, δεν το δίνουμε σε τρίτους και δεν το χρησιμοποιούμε για άλλο σκοπό.</p>
         <p>Μπορείτε να ανακαλέσετε τη συγκατάθεσή σας οποιαδήποτε στιγμή, απαντώντας σε ένα μήνυμά μας ή επικοινωνώντας μαζί μας. Τότε διαγράφουμε το email σας. Η ανάκληση δεν επηρεάζει όσα έγιναν νόμιμα πριν από αυτήν.</p>
+      </div>
+    </section>
+
+    <section class="section wrap split" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="side-label">Φόρμα επικοινωνίας</h2>
+      <div class="split__body">
+        <p>Όταν μας γράφετε από τη σελίδα <a href="/επικοινωνία/">Επικοινωνία</a>, το όνομα, το email και το μήνυμά σας φτάνουν με email στο σωματείο. Τα χρησιμοποιούμε μόνο για να σας απαντήσουμε και τα διαγράφουμε όταν ολοκληρωθεί η επικοινωνία, εκτός αν μας ζητήσετε κάτι που χρειάζεται να τα κρατήσουμε.</p>
       </div>
     </section>
 

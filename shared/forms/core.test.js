@@ -36,3 +36,17 @@ test('bad input is rejected', () => {
   const dup = form(); dup.append('email', 'b@example.gr');
   assert.equal(checkSubmission(dup, newsletter, NOW), 'invalid');
 });
+
+test('contact form: real message passes, line breaks in the name do not', async () => {
+  const { contact } = await import('./contact.js');
+  const f = (over = {}) => {
+    const base = { name: 'Μαρία', email: 'maria@example.gr', message: 'Γεια σας,\nθέλω να γίνω μέλος.', ts: String(NOW - 10_000), 'cf-turnstile-response': 'tok', c_ref: '', c_extra: '', c_note: '' };
+    const d = new FormData();
+    for (const [k, v] of Object.entries({ ...base, ...over })) d.append(k, v);
+    return checkSubmission(d, contact, NOW);
+  };
+  assert.equal(f(), 'ok');
+  assert.equal(f({ name: 'Μαρία\r\nBcc: x@y.z' }), 'invalid');
+  assert.equal(f({ message: '' }), 'invalid');
+  assert.equal(f({ c_ref: 'x' }), 'bot');
+});

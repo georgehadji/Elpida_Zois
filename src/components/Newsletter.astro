@@ -2,7 +2,8 @@
   <section class="newsletter" aria-labelledby="nl-title">
     <div class="wrap newsletter__grid">
       <h2 id="nl-title">Νέα και αιμοδοσίες, στο email σας.</h2>
-      <form action="/api/newsletter" method="post" class="nl-form" data-module="secure-form" autocomplete="on">
+      <form action="/api/newsletter" method="post" class="nl-form" data-module="secure-form" autocomplete="on"
+            data-msg-ok="Ευχαριστούμε! Η εγγραφή σας καταχωρήθηκε." data-msg-invalid="Ελέγξτε το email και τη συγκατάθεση.">
         <label class="field-label" for="nl-email">Email</label>
         <div class="nl-row">
           <input id="nl-email" name="email" type="email" required autocomplete="email" inputmode="email"

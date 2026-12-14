@@ -1,12 +1,12 @@
 ---
-// «Επικοινωνία»: phone first (the association answers calls on weekday evenings), then hours and place.
+// «Επικοινωνία»: phone first (the association answers calls on weekday evenings), then the contact form, hours and place.
 // Text from the original WordPress page (content/pages/επικοινωνία.md, removed).
 import Base from '../layouts/Base.astro';
 
 const days = ['Δευ', 'Τρι', 'Τετ', 'Πεμ', 'Παρ', 'Σαβ', 'Κυρ'];
 const openDays = 5; // Monday to Friday
 ---
-<Base title="Επικοινωνία — Ελπίδα Ζωής" description="Τηλέφωνο και ώρες επικοινωνίας της Ελπίδας Ζωής, σωματείου αιμοδοσίας στην Κομοτηνή.">
+<Base title="Επικοινωνία — Ελπίδα Ζωής" description="Τηλέφωνο, φόρμα και ώρες επικοινωνίας της Ελπίδας Ζωής, σωματείου αιμοδοσίας στην Κομοτηνή.">
   <main id="content" class="contact">
     <header class="page-head wrap">
       <nav class="crumbs" aria-label="Διαδρομή">
@@ -21,6 +21,49 @@ const openDays = 5; // Monday to Friday
       <div class="split__body">
         <a class="call__number" href="tel:+306981482669">698 148 2669</a>
         <p class="call__note">Για εγγραφή μέλους, ερωτήσεις για την αιμοδοσία ή για να στείλετε την αίτησή σας.</p>
+      </div>
+    </section>
+
+    <section class="wrap split split--tight" aria-labelledby="write-title">
+      <h2 id="write-title" class="side-label">Γράψτε μας</h2>
+      <div class="split__body">
+        <form action="/api/contact" method="post" class="contact-form" data-module="secure-form" autocomplete="on"
+              data-msg-ok="Ευχαριστούμε! Λάβαμε το μήνυμά σας και θα σας απαντήσουμε στο email σας."
+              data-msg-invalid="Συμπληρώστε όνομα, έγκυρο email και μήνυμα.">
+          <label class="contact-form__field">
+            <span>Όνομα</span>
+            <input name="name" type="text" required maxlength="100" autocomplete="name">
+          </label>
+
+          <!-- honeypot 1: invisible to people and assistive tech; bots fill it -->
+          <div class="hp" aria-hidden="true"><label>Αφήστε το κενό <input name="c_ref" type="text" tabindex="-1" autocomplete="off" value=""></label></div>
+
+          <label class="contact-form__field">
+            <span>Email</span>
+            <input name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off">
+          </label>
+
+          <label class="contact-form__field">
+            <span>Μήνυμα</span>
+            <textarea name="message" required maxlength="2000" rows="6"></textarea>
+          </label>
+
+          <!-- honeypot 2 -->
+          <div class="hp" aria-hidden="true"><label>Αφήστε το κενό <input name="c_extra" type="text" tabindex="-1" autocomplete="off" value=""></label></div>
+
+          <p class="contact-form__note">Θα χρησιμοποιήσουμε τα στοιχεία σας μόνο για να σας απαντήσουμε. Δείτε την <a href="/πολιτική-απορρήτου/">Πολιτική απορρήτου</a>.</p>
+
+          <!-- Turnstile bot check; data-action must match shared/forms/contact.js -->
+          <div class="turnstile" data-turnstile data-sitekey="0x4AAAAAAAQG3mlDW076RXog" data-action="contact" data-language="el"></div>
+
+          <!-- honeypot 3 -->
+          <div class="hp" aria-hidden="true"><label>Αφήστε το κενό <input name="c_note" type="text" tabindex="-1" autocomplete="off" value=""></label></div>
+
+          <input type="hidden" name="ts" value="">
+          <button type="submit" class="contact-form__send">Αποστολή μηνύματος</button>
+          <noscript><p class="form-status" data-state="error">Η φόρμα χρειάζεται JavaScript για τον έλεγχο ασφαλείας. Μπορείτε να μας καλέσετε στο 698 148 2669.</p></noscript>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 

@@ -1,6 +1,6 @@
 // Controller for any protected form (data-module="secure-form").
 // Markup contract: .hp inputs (honeypots), a hidden "ts" input, an optional [data-turnstile]
-// container and a [role="status"] element. The server (worker/) repeats every check here;
+// container and a [role="status"] element. The server (server/apache/api) repeats every check here;
 // these only spare people a round trip.
 // The UI is a small state machine: each state maps to one message and one button state.
 
@@ -9,11 +9,11 @@ import { postForm } from '../lib/http.js';
 
 const STATES = Object.freeze({
   idle:      { text: '', tone: '' },
-  invalid:   { text: 'Ελέγξτε το email και τη συγκατάθεση.', tone: 'error' },
+  invalid:   { text: 'Ελέγξτε τα πεδία της φόρμας.', tone: 'error' },
   challenge: { text: 'Περιμένετε να ολοκληρωθεί ο έλεγχος ασφαλείας.', tone: 'error' },
   blocked:   { text: 'Ο έλεγχος ασφαλείας δεν φόρτωσε. Ανανεώστε τη σελίδα ή απενεργοποιήστε τον ad-blocker.', tone: 'error' },
   sending:   { text: 'Αποστολή…', tone: '' },
-  ok:        { text: 'Ευχαριστούμε! Ελέγξτε το email σας για να επιβεβαιώσετε την εγγραφή.', tone: 'ok' },
+  ok:        { text: 'Ευχαριστούμε! Η αποστολή ολοκληρώθηκε.', tone: 'ok' },
   slow:      { text: 'Πολλές προσπάθειες. Δοκιμάστε ξανά σε λίγα λεπτά.', tone: 'error' },
   error:     { text: 'Κάτι πήγε στραβά. Δοκιμάστε ξανά.', tone: 'error' },
 });
@@ -30,7 +30,8 @@ export function mount(form) {
     form.dataset.state = state;
     button.disabled = state === 'sending';
     form.setAttribute('aria-busy', String(state === 'sending'));
-    status.textContent = STATES[state].text; // textContent only, never innerHTML
+    // A form can word a state its own way: data-msg-ok, data-msg-invalid ...
+    status.textContent = form.dataset[`msg${state[0].toUpperCase()}${state.slice(1)}`] ?? STATES[state].text; // textContent only, never innerHTML
     status.dataset.state = STATES[state].tone;
   };
 

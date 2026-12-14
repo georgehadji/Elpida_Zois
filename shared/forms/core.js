@@ -8,6 +8,7 @@ const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]{1,64}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-
 export const rules = Object.freeze({
   email: (v) => v.length <= 254 && !/[\r\n\0]/.test(v) && EMAIL_RE.test(v),
   checked: (v) => v === 'on',
+  line: (v) => v.length > 0 && v.length <= 100 && !/[\r\n\0]/.test(v), // safe in a mail header
   text: (v) => v.length > 0 && v.length <= 2000 && !/\0/.test(v),
 });
 

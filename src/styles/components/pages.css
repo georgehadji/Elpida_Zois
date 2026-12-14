@@ -248,3 +248,55 @@
     & td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--color-text-muted); }
   }
 }
+
+/* ── Φόρμα επικοινωνίας ── (state messages and the bot check reuse .form-status and .turnstile) */
+.contact-form {
+  display: grid;
+  gap: var(--space-s);
+  max-inline-size: 36rem;
+
+  &[aria-busy="true"] { cursor: progress; }
+}
+
+.contact-form__field {
+  display: grid;
+  gap: var(--space-2xs);
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+
+  & :is(input, textarea) {
+    inline-size: 100%;
+    padding: .7rem .8rem;
+    background: var(--color-surface);
+    border: var(--ui-rule-strong);
+    border-radius: 0;
+    font-size: max(16px, var(--step-0)); /* ≥ 16px stops iOS zooming on focus */
+    color: var(--color-text);
+  }
+  & textarea { min-block-size: 9rem; resize: vertical; line-height: 1.5; }
+  & :is(input, textarea):focus-visible { border-color: var(--ui-focus); }
+  & :is(input, textarea):user-invalid { border-color: var(--color-accent); }
+  &:has(:user-invalid) { color: var(--color-accent); }
+}
+
+.contact-form__note { font-size: var(--step--1); color: var(--color-text-muted); }
+
+.contact-form__send {
+  justify-self: start;
+  min-block-size: 52px;
+  padding-inline: 1.4rem;
+  background: var(--color-text);
+  color: var(--color-surface);
+  border: 0;
+  cursor: pointer;
+  font-size: var(--step--1);
+  font-weight: 600;
+  transition: background-color .2s, color .2s;
+
+  &:hover:not(:disabled) { background: var(--color-fill-accent); color: var(--color-on-fill); }
+  &:disabled { opacity: .55; cursor: progress; }
+  @media (forced-colors: active) { border: 1px solid ButtonText; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact-form[aria-busy="true"] .contact-form__send { animation: busy .8s ease-in-out infinite alternate; }
+}
