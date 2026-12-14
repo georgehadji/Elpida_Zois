@@ -50,7 +50,7 @@
     color: var(--color-text);
 
     &::placeholder { color: var(--color-placeholder); }
-    &:focus-visible { outline: none; border-block-end-color: var(--ui-focus); box-shadow: 0 1px 0 var(--ui-focus); }
+    &:focus-visible { border-block-end-color: var(--ui-focus); box-shadow: 0 1px 0 var(--ui-focus); } /* plus the global ring: same focus cue as every other control */
     &:user-invalid { border-block-end-color: var(--color-accent); }
   }
 
@@ -91,7 +91,7 @@
   color: var(--color-text-muted);
   cursor: pointer;
 
-  & input { flex: none; inline-size: 1.35rem; block-size: 1.35rem; margin: .1rem 0 0; cursor: pointer; }
+  & input { flex: none; inline-size: 1.35rem; block-size: 1.35rem; margin: .1rem 0 0; cursor: pointer; accent-color: var(--ui-focus); } /* the band-aware red keeps the ticked box ≥ 3:1 on the dark band */
   &:has(:checked) { color: var(--color-text); }
   &:has(:user-invalid) { color: var(--color-accent); }
 }

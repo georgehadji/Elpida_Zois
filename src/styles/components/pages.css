@@ -34,6 +34,7 @@
   gap: var(--space-s) var(--space-l);
   padding-block-start: var(--space-m);
   border-block-start: var(--ui-rule-strong);
+  grid-template-columns: minmax(0, 1fr); /* one track that never grows past the screen (WCAG 1.4.10 reflow, 1.4.12 text spacing) */
 
   @media (width >= 900px) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
@@ -68,6 +69,7 @@
 .vision__grid {
   display: grid;
   gap: var(--space-m) var(--space-l);
+  grid-template-columns: minmax(0, 1fr);
 
   @media (width >= 900px) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 }
@@ -153,7 +155,7 @@
   font-variant-numeric: lining-nums;
   color: var(--color-accent);
   text-decoration: none;
-  white-space: nowrap;
+  text-wrap: balance; /* may break between digit groups when a reader enlarges text spacing */
 
   &:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
 }
