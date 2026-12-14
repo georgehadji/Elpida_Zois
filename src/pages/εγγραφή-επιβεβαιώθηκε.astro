@@ -4,9 +4,29 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Η εγγραφή επιβεβαιώθηκε — Ελπίδα Ζωής" description="Η εγγραφή σας στα νέα της Ελπίδας Ζωής επιβεβαιώθηκε." noindex>
-  <main id="content" class="section wrap">
-    <h1>Η εγγραφή σας επιβεβαιώθηκε</h1>
-    <p>Ευχαριστούμε! Θα λαμβάνετε τα νέα και τις αιμοδοσίες του σωματείου στο email σας. Μπορείτε να διαγραφείτε οποτεδήποτε από τον σύνδεσμο στο τέλος κάθε μηνύματος.</p>
-    <p><a class="link-cta" href="/">Επιστροφή στην αρχική</a></p>
+  <main id="content" class="confirmed wrap">
+    <div class="confirmed__main">
+      <h1>Η εγγραφή σας<br><em>επιβεβαιώθηκε.</em></h1>
+      <p class="lede">Ευχαριστούμε! Θα λαμβάνετε στο email σας τα νέα και τις αιμοδοσίες του σωματείου.</p>
+      <div class="actions">
+        <a class="btn" href="/#melos">Γίνε μέλος</a>
+        <a class="link-cta" href="/#to-aima">Οι οδηγοί για το αίμα</a>
+      </div>
+      <p class="confirmed__note">Μπορείτε να διαγραφείτε οποτεδήποτε από τον σύνδεσμο στο τέλος κάθε μηνύματος. <a href="/πολιτική-απορρήτου/">Πολιτική απορρήτου</a></p>
+    </div>
+
+    <!-- A blood drop that fills once, then a check: the signup has been counted. Decorative. -->
+    <svg class="confirmed__drop" viewBox="0 0 100 124" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="drop-shape">
+          <path d="M50 4C50 4 12 52 12 82a38 38 0 0 0 76 0C88 52 50 4 50 4Z" />
+        </clipPath>
+      </defs>
+      <g clip-path="url(#drop-shape)">
+        <rect class="confirmed__fill" x="0" y="0" width="100" height="124" />
+      </g>
+      <path class="confirmed__outline" d="M50 4C50 4 12 52 12 82a38 38 0 0 0 76 0C88 52 50 4 50 4Z" />
+      <path class="confirmed__check" d="M33 82l11 11 23-25" pathLength="1" />
+    </svg>
   </main>
 </Base>

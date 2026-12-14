@@ -300,3 +300,92 @@
 @media (prefers-reduced-motion: no-preference) {
   .contact-form[aria-busy="true"] .contact-form__send { animation: busy .8s ease-in-out infinite alternate; }
 }
+
+/* ── Signup confirmed (where Brevo lands a new subscriber) ──
+   Same voice as the home hero: light serif headline, italic second line.
+   Its one moment is the drop: it fills once, then the check is drawn. */
+.confirmed {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+  padding-block: var(--space-l) var(--space-xl);
+
+  & h1 {
+    font-size: var(--step-4);
+    font-weight: 300;
+    line-height: .98;
+    letter-spacing: -.025em;
+    margin-block-end: var(--space-m);
+
+    & em { font-style: italic; color: var(--color-accent); }
+  }
+
+  @media (width >= 900px) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    column-gap: clamp(2rem, 5vw, 6rem);
+    padding-block: var(--space-xl);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & .confirmed__main > * { animation: rise .9s var(--ease-out) both; }
+    & .confirmed__main > :nth-child(2) { animation-delay: .06s; }
+    & .confirmed__main > :nth-child(3) { animation-delay: .14s; }
+    & .confirmed__main > :nth-child(4) { animation-delay: .22s; }
+  }
+}
+
+.confirmed__main { container-type: inline-size; } /* .actions switches to a row by container width */
+
+.confirmed__note {
+  margin-block-start: var(--space-l);
+  padding-block-start: var(--space-s);
+  border-block-start: var(--ui-rule);
+  max-inline-size: 48ch;
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+
+.confirmed__drop {
+  grid-row: 1; /* above the text on narrow screens: the first thing seen */
+  inline-size: clamp(5.5rem, 22vw, 9rem);
+  overflow: visible;
+
+  @media (width >= 900px) {
+    grid-row: auto;
+    justify-self: center;
+    inline-size: min(100%, 17rem);
+  }
+}
+
+.confirmed__fill { fill: var(--color-fill-accent); }
+
+.confirmed__outline {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.confirmed__check {
+  fill: none;
+  stroke: var(--color-on-fill);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .confirmed__fill { animation: drop-fill 1.4s .2s var(--ease-out) both; }
+  .confirmed__check {
+    stroke-dasharray: 1;
+    animation: drop-check .45s 1.3s var(--ease-out) both;
+  }
+}
+
+@keyframes drop-fill { from { transform: translateY(124px); } }
+@keyframes drop-check { from { stroke-dashoffset: 1; } }
+
+@media (forced-colors: active) {
+  .confirmed__fill { fill: CanvasText; }
+  .confirmed__check { stroke: Canvas; }
+}
