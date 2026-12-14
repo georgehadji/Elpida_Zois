@@ -20,7 +20,8 @@ const HONEYPOTS = ['nl_ref', 'nl_extra', 'nl_note'];
 const SYSTEM_FIELDS = ['ts', 'cf-turnstile-response'];
 const EMAIL_RE = '/^[^\s@<>()[\]\\\\,;:"]{1,64}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i';
 
-function answer(int $status, ?array $body = null, array $headers = []): never {
+// Runs on PHP 7.4+: shared hosts often default to an older PHP than the latest.
+function answer(int $status, ?array $body = null, array $headers = []): void { // always exits
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
@@ -105,7 +106,7 @@ try {
     if (rateLimited($ip)) answer(429, ['ok' => false]);
 
     $type = $_SERVER['CONTENT_TYPE'] ?? '';
-    if (!str_starts_with($type, 'multipart/form-data') && !str_starts_with($type, 'application/x-www-form-urlencoded')) {
+    if (strpos($type, 'multipart/form-data') !== 0 && strpos($type, 'application/x-www-form-urlencoded') !== 0) {
         answer(415, ['ok' => false]);
     }
     if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX_BYTES) answer(413, ['ok' => false]);

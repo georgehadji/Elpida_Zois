@@ -1,0 +1,108 @@
+---
+// «Πολιτική απορρήτου»: what this static site actually processes, written for its readers (GDPR art. 13).
+// Replaces the WordPress placeholder text (comments, logins, Gravatar) that described features this site does not have.
+// Keep it true to the code: newsletter (server/apache/api/newsletter.php), Turnstile, theme choice in localStorage.
+import Base from '../layouts/Base.astro';
+
+const updated = new Date('2026-12-14');
+const updatedText = updated.toLocaleDateString('el-GR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Πολιτική απορρήτου — Ελπίδα Ζωής" description="Ποια δεδομένα επεξεργάζεται ο ιστότοπος της Ελπίδας Ζωής, γιατί, για πόσο καιρό και ποια είναι τα δικαιώματά σας.">
+  <main id="content" class="privacy">
+    <header class="page-head wrap">
+      <nav class="crumbs" aria-label="Διαδρομή">
+        <ol><li><a href="/">Αρχική</a></li><li aria-current="page">Πολιτική απορρήτου</li></ol>
+      </nav>
+      <h1>Πολιτική απορρήτου</h1>
+      <p class="page-head__lede">Συλλέγουμε όσο λιγότερα δεδομένα γίνεται. Εδώ θα βρείτε τι κρατάμε, γιατί και πώς μπορείτε να το διαγράψετε.</p>
+      <p class="privacy__updated">Τελευταία ενημέρωση: <time datetime={updated.toISOString().slice(0, 10)}>{updatedText}</time></p>
+    </header>
+
+    <section class="glance" aria-labelledby="glance-title">
+      <div class="wrap glance__grid">
+        <h2 id="glance-title" class="side-label">Με μια ματιά</h2>
+        <ul class="glance__list">
+          <li><strong>Χωρίς διαφημίσεις και στατιστικά παρακολούθησης.</strong> Δεν χρησιμοποιούμε Google Analytics, pixel κοινωνικών δικτύων ή παρόμοια εργαλεία.</li>
+          <li><strong>Χωρίς cookies παρακολούθησης.</strong> Γι’ αυτό δεν θα δείτε αναδυόμενο παράθυρο για cookies.</li>
+          <li><strong>Το email σας μόνο αν εγγραφείτε.</strong> Το χρησιμοποιούμε μόνο για τα νέα του σωματείου και δεν το δίνουμε σε κανέναν.</li>
+          <li><strong>Διαγραφή όποτε θέλετε.</strong> Ένα μήνυμα ή ένα τηλεφώνημα αρκεί.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap split" aria-labelledby="controller-title">
+      <h2 id="controller-title" class="side-label">Ποιοι είμαστε</h2>
+      <div class="split__body">
+        <p class="split__lead">Υπεύθυνος επεξεργασίας είναι το 1ο Σωματείο Αιμοληπτών, Εθελοντών Αιμοδοτών, Αιμοπεταλιοδοτών και Δωρητών Μυελού των Οστών «Ελπίδα Ζωής».</p>
+        <p>Έδρα: Κομοτηνή, Ν. Ροδόπης. Για οτιδήποτε αφορά τα δεδομένα σας καλέστε στο <a href="tel:+306981482669">698 148 2669</a>, Δευτέρα έως Παρασκευή 19:00–21:00, ή δείτε τη σελίδα <a href="/επικοινωνία/">Επικοινωνία</a>.</p>
+      </div>
+    </section>
+
+    <section class="section wrap split split--stack" aria-labelledby="data-title">
+      <h2 id="data-title" class="side-label">Τι δεδομένα επεξεργαζόμαστε</h2>
+      <div class="split__body">
+        <figure class="table-figure">
+          <div class="compat__scroll" tabindex="0" role="region" aria-labelledby="data-caption">
+            <table role="table">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Πότε</th><th scope="col" role="columnheader">Τι</th><th scope="col" role="columnheader">Γιατί</th><th scope="col" role="columnheader">Για πόσο</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader">Εγγραφή στα νέα</th><td role="cell" data-label="Τι">Email και ημερομηνία συγκατάθεσης</td><td role="cell" data-label="Γιατί">Για να σας στέλνουμε νέα και ανακοινώσεις αιμοδοσίας. Βάση: η συγκατάθεσή σας</td><td role="cell" data-label="Για πόσο">Μέχρι να ζητήσετε διαγραφή</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Αποστολή της φόρμας</th><td role="cell" data-label="Τι">Διεύθυνση IP και στοιχεία του περιηγητή, μέσω Cloudflare Turnstile</td><td role="cell" data-label="Γιατί">Για να ξεχωρίσουμε ανθρώπους από αυτόματα προγράμματα. Βάση: το έννομο συμφέρον μας να προστατεύσουμε τη φόρμα</td><td role="cell" data-label="Για πόσο">Όσο χρειάζεται για τον έλεγχο</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Όριο αποστολών</th><td role="cell" data-label="Τι">Κρυπτογραφικό αποτύπωμα της IP, όχι η ίδια η IP</td><td role="cell" data-label="Γιατί">Για να σταματάμε μαζικές αποστολές. Βάση: έννομο συμφέρον</td><td role="cell" data-label="Για πόσο">Ένα λεπτό ενεργό· μετά δεν σημαίνει τίποτα</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Κάθε επίσκεψη</th><td role="cell" data-label="Τι">Αρχεία καταγραφής του διακομιστή (IP, ώρα, σελίδα)</td><td role="cell" data-label="Γιατί">Για την ασφάλεια και τη λειτουργία του ιστοτόπου. Βάση: έννομο συμφέρον</td><td role="cell" data-label="Για πόσο">Όσο ορίζει ο πάροχος φιλοξενίας</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption id="data-caption">Όλα τα δεδομένα που επεξεργάζεται ο ιστότοπος, με τον σκοπό και τη διάρκεια φύλαξης.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section wrap split" aria-labelledby="newsletter-title">
+      <h2 id="newsletter-title" class="side-label">Ενημερωτικά μηνύματα</h2>
+      <div class="split__body">
+        <p>Όταν εγγράφεστε, το email σας αποθηκεύεται στον διακομιστή μας, σε φάκελο που δεν είναι προσβάσιμος από το διαδίκτυο. Δεν το πουλάμε, δεν το δίνουμε σε τρίτους και δεν το χρησιμοποιούμε για άλλο σκοπό.</p>
+        <p>Μπορείτε να ανακαλέσετε τη συγκατάθεσή σας οποιαδήποτε στιγμή, απαντώντας σε ένα μήνυμά μας ή επικοινωνώντας μαζί μας. Τότε διαγράφουμε το email σας. Η ανάκληση δεν επηρεάζει όσα έγιναν νόμιμα πριν από αυτήν.</p>
+      </div>
+    </section>
+
+    <section class="section wrap split" aria-labelledby="third-title">
+      <h2 id="third-title" class="side-label">Τρίτοι πάροχοι</h2>
+      <div class="split__body">
+        <p><strong>Cloudflare Turnstile.</strong> Ο έλεγχος ασφαλείας της φόρμας λειτουργεί από την Cloudflare, Inc., η οποία μπορεί να επεξεργαστεί δεδομένα και εκτός της Ευρωπαϊκής Ένωσης, με τις εγγυήσεις του Πλαισίου Προστασίας Δεδομένων ΕΕ–ΗΠΑ. Σύμφωνα με την Cloudflare, ο έλεγχος δεν χρησιμοποιεί cookies για διαφημίσεις ή παρακολούθηση. Δείτε την <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">πολιτική απορρήτου της Cloudflare</a>.</p>
+        <p><strong>Πάροχος φιλοξενίας.</strong> Ο διακομιστής που φιλοξενεί τον ιστότοπο κρατά τυπικά αρχεία καταγραφής επισκέψεων, όπως κάθε ιστότοπος.</p>
+        <p><strong>Facebook.</strong> Ο σύνδεσμος προς τη σελίδα μας στο Facebook είναι απλός σύνδεσμος. Δεν φορτώνουμε τίποτα από το Facebook στις σελίδες μας. Αν τον ακολουθήσετε, ισχύει η πολιτική απορρήτου του Facebook.</p>
+      </div>
+    </section>
+
+    <section class="section wrap split" aria-labelledby="storage-title">
+      <h2 id="storage-title" class="side-label">Cookies και αποθήκευση</h2>
+      <div class="split__body">
+        <p>Ο ιστότοπος δεν ορίζει cookies. Αν επιλέξετε σκούρο θέμα, η επιλογή σας αποθηκεύεται μόνο στη συσκευή σας (τοπική αποθήκευση του περιηγητή), ώστε να τη θυμόμαστε στην επόμενη σελίδα. Δεν μας αποστέλλεται και μπορείτε να τη διαγράψετε καθαρίζοντας τα δεδομένα του περιηγητή.</p>
+        <p>Οι γραμματοσειρές και οι εικόνες φορτώνονται από τον δικό μας διακομιστή, όχι από τρίτους.</p>
+      </div>
+    </section>
+
+    <section class="section wrap split" aria-labelledby="rights-title">
+      <h2 id="rights-title" class="side-label">Τα δικαιώματά σας</h2>
+      <div class="split__body">
+        <p class="split__lead">Σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (ΓΚΠΔ), έχετε δικαίωμα:</p>
+        <ul class="conditions">
+          <li>να μάθετε ποια δεδομένα σας έχουμε και να λάβετε αντίγραφο,</li>
+          <li>να τα διορθώσετε ή να τα διαγράψετε,</li>
+          <li>να περιορίσετε ή να αντιταχθείτε στην επεξεργασία τους,</li>
+          <li>να τα λάβετε σε μορφή που μεταφέρεται εύκολα,</li>
+          <li>να ανακαλέσετε τη συγκατάθεσή σας όποτε θέλετε.</li>
+        </ul>
+        <p>Απαντάμε μέσα σε έναν μήνα. Αν θεωρείτε ότι δεν σεβαστήκαμε τα δικαιώματά σας, μπορείτε να υποβάλετε καταγγελία στην <a href="https://www.dpa.gr/" rel="noopener">Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα</a>.</p>
+      </div>
+    </section>
+
+    <section class="section wrap split" aria-labelledby="changes-title">
+      <h2 id="changes-title" class="side-label">Αλλαγές</h2>
+      <div class="split__body">
+        <p>Αν αλλάξει ο τρόπος που επεξεργαζόμαστε δεδομένα, θα ενημερώσουμε αυτή τη σελίδα και την ημερομηνία στην κορυφή της.</p>
+      </div>
+    </section>
+  </main>
+</Base>

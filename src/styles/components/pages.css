@@ -196,3 +196,55 @@
 .place__city { font: 300 var(--step-3) / 1 var(--font-display); letter-spacing: -.015em; }
 
 .contact { padding-block-end: var(--space-xl); }
+
+/* ── Πολιτική απορρήτου ── */
+
+.privacy__updated { margin-block-start: var(--space-s); font-size: var(--step--1); color: var(--color-text-muted); }
+
+/* The four promises, set apart on a sunken band so a reader can stop there. */
+.glance {
+  margin-block-start: var(--space-xl);
+  padding-block: var(--space-l);
+  background: var(--color-surface-sunken);
+}
+.glance__grid {
+  display: grid;
+  gap: var(--space-s) var(--space-l);
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 900px) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+.glance__list {
+  display: grid;
+  gap: var(--space-s);
+  padding: 0;
+  list-style: none;
+
+  & li { padding-block-start: var(--space-s); border-block-start: var(--ui-rule); }
+  & li:first-child { padding-block-start: 0; border: 0; }
+  & strong { display: block; font: 400 var(--step-1) / 1.25 var(--font-display); }
+}
+
+.privacy .split { margin-block-start: var(--space-xl); }
+.privacy .table-figure {
+  & tbody :is(th, td) { vertical-align: top; }
+  & tbody th { font: 600 var(--step-0) / 1.4 var(--font-body); color: var(--color-text); } /* labels here are phrases, not short codes */
+}
+.privacy .split__body > p + p { margin-block-start: var(--space-s); }
+/* The data table needs the full measure: heading above it instead of beside it. */
+.split.split--stack { grid-template-columns: minmax(0, 1fr); }
+
+/* Phones: four columns do not fit, so each row becomes a short block with its own labels.
+   The grid roles are restated because display:block drops them in some browsers. */
+@media (width < 640px) {
+  .privacy .table-figure {
+    & table, & tbody, & tr, & th, & td { display: block; }
+    & table { min-inline-size: 0; }
+    & thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    & tr { padding-block: var(--space-s); border-block-end: var(--ui-rule); }
+    & tbody :is(th, td) { padding: 0; border: 0; }
+    & tbody th { margin-block-end: var(--space-2xs); }
+    & td + td, & th + td { margin-block-start: var(--space-2xs); }
+    & td::before { content: attr(data-label) ": "; font-weight: 600; color: var(--color-text-muted); }
+  }
+}
