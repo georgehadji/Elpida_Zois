@@ -48,6 +48,11 @@ AddType font/woff2 .woff2
   <ElseIf "%{REQUEST_URI} =~ m#^/files/#">
     Header set Cache-Control "public, max-age=86400"
   </ElseIf>
+  <Else>
+    # Pages: the browser keeps a copy but checks for a newer one on every visit (a cheap 304 when unchanged),
+    # so an upload shows at once instead of after a guessed cache lifetime.
+    Header set Cache-Control "no-cache"
+  </Else>
 </IfModule>
 
 <IfModule mod_deflate.c>
