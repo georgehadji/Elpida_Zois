@@ -17,8 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;0,500;0,600;1,300;1,400&family=Commissioner:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="forms.js" type="module"></script>
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Μετάβαση στο περιεχόμενο</a>
@@ -164,7 +163,7 @@
   <section class="newsletter" aria-labelledby="nl-title">
     <div class="wrap newsletter__grid">
       <h2 id="nl-title">Ενημερωθείτε για τις επόμενες αιμοδοσίες.</h2>
-      <form action="/api/newsletter" method="post" class="nl-form" data-enhance autocomplete="on">
+      <form action="/api/newsletter" method="post" class="nl-form" data-module="secure-form" autocomplete="on">
         <label class="field-label" for="nl-email">Email</label>
         <div class="nl-row">
           <input id="nl-email" name="email" type="email" required autocomplete="email" inputmode="email"
@@ -186,8 +185,9 @@
           <input id="nl-extra" name="nl_extra" type="text" tabindex="-1" autocomplete="off" value="">
         </div>
 
-        <!-- Turnstile: Cloudflare's privacy-friendly bot check. Test site key (always passes); replace before launch. -->
-        <div class="cf-turnstile turnstile" data-sitekey="1x00000000000000000000AA" data-action="newsletter" data-language="el" data-theme="dark" data-size="flexible"></div>
+        <!-- Turnstile: Cloudflare's privacy-friendly bot check, loaded by js/lib/turnstile.js when the form nears the viewport.
+             Test site key (always passes); replace before launch. data-action must match shared/forms/newsletter.js. -->
+        <div class="turnstile" data-turnstile data-sitekey="1x00000000000000000000AA" data-action="newsletter" data-language="el" data-theme="dark"></div>
 
         <!-- honeypot 3 (after the bot check) -->
         <div class="hp" aria-hidden="true">
@@ -195,7 +195,7 @@
           <input id="nl-note" name="nl_note" type="text" tabindex="-1" autocomplete="off" value="">
         </div>
 
-        <!-- time trap: set by forms.js; server rejects submissions faster than a human can type -->
+        <!-- time trap: set by js/modules/secure-form.js; server rejects submissions faster than a human can type -->
         <input type="hidden" name="ts" value="">
         <noscript><p class="form-status" data-state="error">Η εγγραφή χρειάζεται JavaScript για τον έλεγχο ασφαλείας.</p></noscript>
         <p class="form-status" role="status" aria-live="polite"></p>

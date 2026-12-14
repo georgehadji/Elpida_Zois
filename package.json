@@ -1,0 +1,9 @@
+{
+  "name": "elpida-zois",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"shared/**/*.test.js\" \"worker/**/*.test.js\""
+  }
+}
