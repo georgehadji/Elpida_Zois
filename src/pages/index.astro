@@ -10,6 +10,7 @@ const posts = (await getCollection('blood')).sort((a, b) => a.data.number - b.da
 const EMAIL = 'elpidazois2023@gmail.com';
 const IBAN = 'GR74 0172 3530 0053 5311 0189 344';
 const ACCOUNT = '5353110189344';
+const FORM = '/επικοινωνία/#write-title'; // the contact form, which takes attachments
 ---
 <Base title="Ελπίδα Ζωής — Σωματείο εθελοντών αιμοδοτών στην Κομοτηνή" description="Σωματείο αιμοληπτών, εθελοντών αιμοδοτών, αιμοπεταλιοδοτών και δωρητών μυελού των οστών, με έδρα την Κομοτηνή. Οδηγοί για το αίμα, έγγραφα και εγγραφή μελών.">
 <main id="content">
@@ -104,6 +105,7 @@ const ACCOUNT = '5353110189344';
             <h3>Στείλτε τα στο email μας</h3>
             <p>Την αίτηση και το αποδεικτικό κατάθεσης μαζί, στο ίδιο email, για να τα διασταυρώσουμε.</p>
             <a class="link-cta" href={`mailto:${EMAIL}?subject=${encodeURIComponent('Αίτηση μέλους')}`}>{EMAIL}</a>
+            <p>Ή επισυνάψτε τα στη φόρμα της σελίδας <a href={FORM}>Επικοινωνία</a>.</p>
           </li>
           <li>
             <h3>Εγκρίνεται από το Δ.Σ.</h3>
@@ -111,8 +113,8 @@ const ACCOUNT = '5353110189344';
           </li>
         </ol>
         <aside class="join__renew" aria-labelledby="renew-title">
-          <h3 id="renew-title">Γραφτήκατε το 2026;</h3>
-          <p>Δεν στέλνετε νέα αίτηση. Καταθέτετε τη συνδρομή των 10&nbsp;€ και στέλνετε το αποδεικτικό στο <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Συνδρομή μέλους')}`}>{EMAIL}</a>. Γράψτε στο email ότι γραφτήκατε το 2026 και το ονοματεπώνυμο της αίτησής σας.</p>
+          <h3 id="renew-title">Κάνατε εγγραφή το 2026;</h3>
+          <p>Δεν στέλνετε νέα αίτηση. Καταθέτετε τη συνδρομή των 10&nbsp;€ και στέλνετε το αποδεικτικό στο <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Συνδρομή μέλους')}`}>{EMAIL}</a> ή από τη φόρμα της σελίδας <a href={FORM}>Επικοινωνία</a>. Στο μήνυμα γράψτε ότι κάνατε εγγραφή το 2026, μαζί με το ονοματεπώνυμο της αίτησής σας.</p>
         </aside>
       </div>
     </div>
