@@ -23,6 +23,15 @@ const RATE_LIMIT = 5;      // requests
 const RATE_WINDOW = 60;    // seconds
 const SYSTEM_FIELDS = ['ts', 'cf-turnstile-response'];
 const EMAIL_RE = '/^[^\s@<>()[\]\\\\,;:"]{1,64}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i';
+// Attachments a form may accept: extension => [MIME type, first bytes the file must start with].
+// No .doc/.docm: legacy and macro Word files are how malware travels; .docx cannot hold macros.
+const FILE_TYPES = [
+    'pdf' => ['application/pdf', '%PDF-'],
+    'docx' => ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', "PK\x03\x04"],
+    'jpg' => ['image/jpeg', "\xFF\xD8\xFF"],
+    'jpeg' => ['image/jpeg', "\xFF\xD8\xFF"],
+    'png' => ['image/png', "\x89PNG\r\n\x1A\n"],
+];
 
 function answer(int $status, ?array $body = null, array $headers = []): void { // always exits
     http_response_code($status);
@@ -62,8 +71,21 @@ function rateLimited(string $ip): bool {
     return $count > RATE_LIMIT;
 }
 
-/** The request-level checks every form shares. Answers and exits on the first failure. */
-function guardRequest(): string {
+/** php.ini sizes such as "8M" in bytes. */
+function iniBytes(string $key): int {
+    $v = trim((string) ini_get($key));
+    $n = (int) $v;
+    switch (strtoupper(substr($v, -1))) {
+        case 'G': return $n << 30;
+        case 'M': return $n << 20;
+        case 'K': return $n << 10;
+        default: return $n;
+    }
+}
+
+/** The request-level checks every form shares. Answers and exits on the first failure.
+ *  $files: the form's attachment limits, or null for a form that takes no files. */
+function guardRequest(?array $files = null): string {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') answer(405, ['ok' => false], ['Allow' => 'POST']);
 
     // CSRF: only pages on ALLOWED_ORIGIN may post.
@@ -78,8 +100,14 @@ function guardRequest(): string {
     if (strpos($type, 'multipart/form-data') !== 0 && strpos($type, 'application/x-www-form-urlencoded') !== 0) {
         answer(415, ['ok' => false]);
     }
-    if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > MAX_BYTES) answer(413, ['ok' => false]);
-    if (!empty($_FILES)) answer(400, ['ok' => false]);
+    $length = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
+    if ($length > ($files === null ? MAX_BYTES : $files['maxTotal'] + 64 * 1024)) answer(413, ['ok' => false]);
+    // Over post_max_size PHP silently drops every field, which would read as a bot. Say 413 instead.
+    if ($length > iniBytes('post_max_size')) {
+        logError('form: request larger than post_max_size (' . ini_get('post_max_size') . '); raise it in MultiPHP INI Editor');
+        answer(413, ['ok' => false]);
+    }
+    if ($files === null && !empty($_FILES)) answer(400, ['ok' => false]);
     return $ip;
 }
 
@@ -142,16 +170,61 @@ function logError(string $message): void {
     @file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/.elpida-data/errors.log', $line . "\n", FILE_APPEND | LOCK_EX);
 }
 
-/** Runs one form endpoint: request guards, field checks, bot check, then $handle. */
+/** Safe as a file name and in a mail header: no path, no control or quote characters. */
+function cleanFileName(string $name): string {
+    // Not basename(): under the C locale it drops leading Greek letters («Αίτηση.pdf» → «.pdf»).
+    $parts = explode('/', str_replace('\\', '/', $name));
+    $name = trim((string) end($parts), " .");
+    $name = preg_replace('/[\x00-\x1F\x7F"\/\\\\:*?<>|]+/u', '_', $name); // null on bad UTF-8
+    return ($name === null || $name === '' || strlen($name) > 150) ? 'έγγραφο' : $name;
+}
+
+/**
+ * The uploads of a form, checked: allowed type by extension AND by the file's first bytes, size limits.
+ * @param array{name: string, max: int, maxBytes: int, maxTotal: int} $spec
+ * @return array<int, array{name: string, ext: string, type: string, path: string}>|int  files, or an HTTP status
+ */
+function checkFiles(array $spec) {
+    $f = $_FILES[$spec['name']] ?? null;
+    if (count($_FILES) !== ($f === null ? 0 : 1)) return 400;  // a file field the form does not have
+    if ($f === null) return [];
+    if (!is_array($f['name'])) return 400;                      // the field is name[]
+    $out = [];
+    $total = 0;
+    foreach ($f['error'] as $i => $error) {
+        if ($error === UPLOAD_ERR_NO_FILE) continue;            // empty input
+        if ($error === UPLOAD_ERR_INI_SIZE) {
+            logError('form: file larger than upload_max_filesize (' . ini_get('upload_max_filesize') . '); raise it in MultiPHP INI Editor');
+            return 413;
+        }
+        if ($error !== UPLOAD_ERR_OK || !is_uploaded_file($f['tmp_name'][$i])) return 400;
+        if (count($out) >= $spec['max']) return 400;
+        $size = (int) $f['size'][$i];
+        $total += $size;
+        if ($size <= 0 || $size > $spec['maxBytes'] || $total > $spec['maxTotal']) return 413;
+        $name = cleanFileName((string) $f['name'][$i]);
+        $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        $type = FILE_TYPES[$ext] ?? null;
+        if ($type === null) return 400;
+        $head = (string) file_get_contents($f['tmp_name'][$i], false, null, 0, 8);
+        if (strpos($head, $type[1]) !== 0) return 400;          // a renamed file: content does not match
+        $out[] = ['name' => $name, 'ext' => $ext, 'type' => $type[0], 'path' => $f['tmp_name'][$i]];
+    }
+    return $out;
+}
+
+/** Runs one form endpoint: request guards, field checks, file checks, bot check, then $handle($fields, $files). */
 function handleForm(array $schema, callable $handle): void {
     try {
-        $ip = guardRequest();
+        $ip = guardRequest($schema['files'] ?? null);
         // Bots get the same 200 as people: they learn nothing.
         $verdict = checkSubmission($_POST, $schema);
         if ($verdict === 'bot') answer(200);
         if ($verdict === 'invalid') answer(400, ['ok' => false]);
+        $files = isset($schema['files']) ? checkFiles($schema['files']) : [];
+        if (is_int($files)) answer($files, ['ok' => false]);
         if (!verifyTurnstile($_POST['cf-turnstile-response'], $ip, $schema['action'])) answer(200);
-        $handle(array_map('trim', array_intersect_key($_POST, $schema['fields'])));
+        $handle(array_map('trim', array_intersect_key($_POST, $schema['fields'])), $files);
         answer(200);
     } catch (Throwable $e) {
         logError($schema['action'] . ': ' . $e->getMessage());

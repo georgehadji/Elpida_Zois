@@ -15,10 +15,27 @@ const STATES = Object.freeze({
   sending:   { text: 'Αποστολή…', tone: '' },
   ok:        { text: 'Ευχαριστούμε! Η αποστολή ολοκληρώθηκε.', tone: 'ok' },
   slow:      { text: 'Πολλές προσπάθειες. Δοκιμάστε ξανά σε λίγα λεπτά.', tone: 'error' },
+  large:     { text: 'Τα αρχεία είναι πολύ μεγάλα. Στείλτε λιγότερα ή μικρότερα αρχεία.', tone: 'error' },
   error:     { text: 'Κάτι πήγε στραβά. Δοκιμάστε ξανά.', tone: 'error' },
 });
 
-const stateFor = (status) => (status >= 200 && status < 300 ? 'ok' : status === 429 ? 'slow' : 'error');
+const stateFor = (status) => (status >= 200 && status < 300 ? 'ok' : status === 429 ? 'slow' : status === 413 ? 'large' : 'error');
+
+// A file input states its limits in data-max-files / data-max-bytes / data-max-total and its types in accept.
+// Returns the problem in words for setCustomValidity, or '' when the selection is fine.
+const MB = 1024 * 1024;
+const fileProblem = (input) => {
+  const files = [...input.files];
+  const { maxFiles, maxBytes, maxTotal } = input.dataset;
+  const types = input.accept.split(',').map((t) => t.trim().toLowerCase());
+  if (files.length > Number(maxFiles)) return `Επιλέξτε έως ${maxFiles} αρχεία.`;
+  const wrong = files.find((f) => !types.some((t) => f.name.toLowerCase().endsWith(t)));
+  if (wrong) return `Το αρχείο «${wrong.name}» δεν είναι PDF, Word (.docx) ή εικόνα JPG/PNG.`;
+  const big = files.find((f) => f.size > Number(maxBytes));
+  if (big) return `Το αρχείο «${big.name}» ξεπερνά τα ${Number(maxBytes) / MB} MB.`;
+  if (files.reduce((sum, f) => sum + f.size, 0) > Number(maxTotal)) return `Τα αρχεία μαζί ξεπερνούν τα ${Number(maxTotal) / MB} MB.`;
+  return '';
+};
 
 export function mount(form) {
   const status = form.querySelector('[role="status"]');
@@ -39,6 +56,11 @@ export function mount(form) {
   const container = form.querySelector('[data-turnstile]');
   if (container) createChallenge(container).then((c) => { challenge = c; }, () => render('blocked'));
 
+  const fileInputs = [...form.querySelectorAll('input[type="file"][data-max-bytes]')];
+  for (const input of fileInputs) {
+    input.addEventListener('change', () => input.setCustomValidity(fileProblem(input)));
+  }
+
   stamp();
   render('idle');
 
@@ -54,7 +76,9 @@ export function mount(form) {
     render('sending');
     let next = 'error';
     try {
-      next = stateFor(await postForm(form.action, new FormData(form)));
+      // Uploads on a slow mobile line need longer than a few text fields.
+      const uploading = fileInputs.some((input) => input.files.length > 0);
+      next = stateFor(await postForm(form.action, new FormData(form), { timeout: uploading ? 120_000 : 15_000 }));
     } catch { /* network error or timeout: stays 'error' */ }
 
     if (next === 'ok') form.reset();

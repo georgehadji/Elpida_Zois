@@ -281,6 +281,33 @@
 
 .contact-form__note { font-size: var(--step--1); color: var(--color-text-muted); }
 
+/* The file picker: the native button restyled as the form's quiet secondary action. */
+.contact-form__field input[type="file"] {
+  padding: .5rem;
+  font-size: var(--step--1);
+  cursor: pointer;
+
+  &::file-selector-button {
+    margin-inline-end: .8rem;
+    min-block-size: 40px;
+    padding-inline: 1rem;
+    background: var(--color-surface-sunken);
+    color: var(--color-text);
+    border: var(--ui-rule-strong);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+  }
+  &:hover::file-selector-button { background: var(--color-text); color: var(--color-surface); }
+}
+
+.contact-form__hint {
+  margin-block-start: calc(-1 * var(--space-2xs));
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+
 .contact-form__send {
   justify-self: start;
   min-block-size: 52px;

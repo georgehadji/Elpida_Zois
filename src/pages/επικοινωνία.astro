@@ -48,6 +48,14 @@ const openDays = 5; // Monday to Friday
             <textarea name="message" required maxlength="2000" rows="6"></textarea>
           </label>
 
+          <!-- Limits match 'files' in server/apache/api/contact.php, which checks them again. -->
+          <label class="contact-form__field">
+            <span>Έγγραφα (προαιρετικά)</span>
+            <input name="attachments[]" type="file" multiple accept=".pdf,.docx,.jpg,.jpeg,.png"
+                   data-max-files="3" data-max-bytes="5242880" data-max-total="10485760" aria-describedby="files-hint">
+          </label>
+          <p id="files-hint" class="contact-form__hint">Έως 3 αρχεία PDF, Word (.docx) ή εικόνες (JPG, PNG), έως 5&nbsp;MB το καθένα.</p>
+
           <!-- honeypot 2 -->
           <div class="hp" aria-hidden="true"><label>Αφήστε το κενό <input name="c_extra" type="text" tabindex="-1" autocomplete="off" value=""></label></div>
 
