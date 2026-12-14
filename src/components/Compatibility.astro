@@ -2,8 +2,8 @@
 // Red-cell compatibility: pick your group, see who you can give to and receive from.
 // No JavaScript: radio buttons + :has() (styles/components/compat.css) show one answer panel.
 // The full 8 × 8 table below is the reference for every browser and for screen readers.
-interface Props { headingLevel?: 'h2' | 'h3'; }
-const { headingLevel = 'h2' } = Astro.props;
+interface Props { headingLevel?: 'h2' | 'h3'; tableOpen?: boolean; } // tableOpen: show the full table without a click (the guide page, where it replaces the old chart image)
+const { headingLevel = 'h2', tableOpen = false } = Astro.props;
 const H = headingLevel;
 
 const GROUPS = ['O−', 'O+', 'A−', 'A+', 'B−', 'B+', 'AB−', 'AB+'] as const;
@@ -54,7 +54,7 @@ const answer = (g: string) => {
     })}
   </div>
 
-  <details class="compat__table">
+  <details class="compat__table" open={tableOpen}>
     <summary>Ο πλήρης πίνακας συμβατότητας</summary>
     <div class="compat__scroll" tabindex="0" role="region" aria-label="Πίνακας συμβατότητας ερυθρών">
       <table>
