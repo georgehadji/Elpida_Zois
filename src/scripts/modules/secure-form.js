@@ -58,7 +58,10 @@ export function mount(form) {
 
   const fileInputs = [...form.querySelectorAll('input[type="file"][data-max-bytes]')];
   for (const input of fileInputs) {
-    input.addEventListener('change', () => input.setCustomValidity(fileProblem(input)));
+    input.addEventListener('change', () => {
+      input.setCustomValidity(fileProblem(input));
+      input.reportValidity(); // say what is wrong at once, not only on submit; screen readers announce it
+    });
   }
 
   stamp();
