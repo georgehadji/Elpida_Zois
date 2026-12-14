@@ -26,7 +26,31 @@ shared/         pure rules used by the Worker (and usable in the browser)
 | `prototype/js/lib/turnstile.js` | Adapter + lazy singleton | The third-party script loads once, and only when a form needs it. |
 | `prototype/js/lib/http.js` | Thin service function | Same fetch options (timeout, same-origin, no redirects) for every form. |
 
-CSS uses cascade layers (`reset, tokens, base, layout, components, utilities`) and is mobile-first (`min-width` queries at 640, 900 and 1200 px). Page-specific CSS goes in its own file (for example `article.css`) and adds to the `components` layer.
+## CSS
+
+`prototype/css/main.css` declares the layer order and imports one file per layer or component:
+
+```
+@layer reset, tokens, base, layout, components, utilities;
+reset.css · tokens.css · base.css · layout.css · components/*.css · utilities.css · print.css (print only)
+```
+
+| Concern | Technique |
+|---|---|
+| Precedence | Cascade layers + `@import … layer()`; zero-specificity `:where()` in reset and base, so order and specificity wars disappear |
+| Tokens | Three tiers in `tokens.css`: literal (`--red-600`) → semantic (`--color-accent`) → UI (`--ui-rule`, `--ui-focus`). Components use tiers 2–3 only |
+| Theming | `light-dark()` in semantic tokens + `color-scheme`. Dark mode follows the OS; dark bands (newsletter, footer) set `color-scheme: dark` and every colour inside flips, focus ring included |
+| Responsive | Mobile-first. Page layout uses viewport range queries (`width >= 900px`); components use container queries (`.wrap`, `main` and `.prose` are containers) so they adapt to the space they are given |
+| Layout | Grid with `auto-fill` + `minmax()`; subgrid aligns number, title and summary rows across the guide cards |
+| Selectors | Native nesting; `:has()` for state (scroll lock while the menu is open, checked consent, invalid email) instead of JS classes; `:not(:disabled)` instead of overrides; `@scope (.prose) to (…)` keeps article typography out of embedded blocks |
+| Writing modes | Logical properties throughout (`margin-inline`, `border-block-start`, `inset-inline-start`, `text-align: start`) |
+| Interaction | Popover API menu animated in and out with `@starting-style` + `transition-behavior: allow-discrete`; `<details>` opens smoothly via `::details-content` + `interpolate-size` |
+| Typography | Fluid `clamp()` scale, `text-wrap: balance/pretty`, `initial-letter` drop caps (float fallback), `text-box` trimming, Greek `hyphens` |
+| Media | `aspect-ratio` reserves image space before load |
+| Motion | Scroll-driven reveal (`animation-timeline: view()` inside `@supports`), cross-document view transitions; everything off under `prefers-reduced-motion` |
+| Accessibility | Decorative generated content has empty alt text (`content: "→" / ""`); `forced-colors` fallbacks where hairlines are drawn with gaps; 44 px targets; ≥ 16 px inputs |
+
+To add a component: create `css/components/<name>.css` and add one `@import` line to `main.css`.
 
 ## Recipes
 

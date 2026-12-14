@@ -1,0 +1,7 @@
+/* Minimal reset. :where() keeps specificity at zero so any later layer wins. */
+*, *::before, *::after { box-sizing: border-box; }
+:where(body, h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote) { margin: 0; }
+:where(ol, ul) { padding: 0; list-style: none; }
+:where(img, svg, video) { display: block; max-inline-size: 100%; block-size: auto; }
+:where(input, button, textarea, select) { font: inherit; color: inherit; }
+:where(table) { border-collapse: collapse; }

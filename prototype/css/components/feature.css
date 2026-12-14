@@ -1,0 +1,23 @@
+/* Full-width photo. aspect-ratio reserves the space before the image loads (no layout shift). */
+.feature {
+  & img {
+    inline-size: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: 50% 52%;
+    filter: saturate(.92) contrast(1.02);
+
+    @media (width >= 900px) { aspect-ratio: 21 / 9; }
+  }
+
+  & figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem var(--space-s);
+    padding-block-start: var(--space-xs);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+
+    & span { font-weight: 600; color: var(--color-text); letter-spacing: .06em; text-transform: uppercase; }
+  }
+}

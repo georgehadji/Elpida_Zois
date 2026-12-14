@@ -1,0 +1,29 @@
+/* Shared text components. */
+.kicker {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Drop cap: initial-letter where supported, float fallback elsewhere (e.g. Safari, which only has the -webkit- form). */
+.dropcap::first-letter {
+  float: inline-start;
+  font: 500 3.6em / .78 var(--font-display);
+  color: var(--color-accent);
+  padding-block-start: .12em;
+  padding-inline-end: .12em;
+}
+
+@supports (initial-letter: 3) {
+  .dropcap::first-letter {
+    float: none;
+    initial-letter: 3;
+    font-size: 1em;
+    line-height: 1;
+    padding: 0;
+    margin-inline-end: .14em;
+  }
+  .lede.dropcap::first-letter { initial-letter: 2; }
+}

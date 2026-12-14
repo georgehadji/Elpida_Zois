@@ -1,0 +1,75 @@
+/* Series index: a native <details> that animates open (::details-content + interpolate-size),
+   and is always open as a sticky sidebar from 1200px. */
+.toc {
+  border-block: var(--ui-rule-strong);
+
+  @media (width >= 1200px) {
+    align-self: start;
+    position: sticky;
+    inset-block-start: 7.5rem;
+    border-block-end: 0;
+  }
+}
+
+.toc__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-block-size: var(--ui-tap);
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+
+  &::-webkit-details-marker { display: none; }
+  &::after {
+    content: "+" / "";
+    font: 300 1.6rem / 1 var(--font-display);
+    color: var(--color-accent);
+    transition: rotate .25s var(--ease-out);
+  }
+  [open] > &::after { rotate: 45deg; }
+
+  @media (width >= 1200px) {
+    cursor: default;
+    pointer-events: none;
+    &::after { display: none; }
+  }
+}
+
+.toc__details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size .35s var(--ease-out), content-visibility .35s allow-discrete;
+}
+.toc__details[open]::details-content { block-size: auto; }
+
+@media (width >= 1200px) {
+  .toc__details::details-content { block-size: auto; content-visibility: visible; }
+}
+
+.toc ol { padding-block-end: var(--space-s); }
+
+.toc a {
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+  min-block-size: var(--ui-tap);
+  padding-block: .55rem;
+  border-block-start: var(--ui-rule);
+  text-decoration: none;
+  font-size: var(--step--1);
+  line-height: 1.35;
+
+  & span {
+    flex: none;
+    inline-size: 1.6rem;
+    font: 300 1rem / 1 var(--font-display);
+    color: var(--color-accent);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  &[aria-current] { font-weight: 600; color: var(--color-accent); }
+}

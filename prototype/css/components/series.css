@@ -1,0 +1,71 @@
+/* «Το Αίμα» guide grid 01–11.
+   Narrow container: a numbered list. Wide container: an auto-filling grid where
+   subgrid lines up the number, title and summary rows across every card.
+   The 1px gaps over a rule-coloured background draw the hairlines. */
+.series {
+  display: grid;
+  gap: 1px;
+  background: var(--color-border);
+  border-block: var(--ui-rule);
+
+  & li { background: var(--color-surface); }
+
+  & a {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    column-gap: var(--space-s);
+    block-size: 100%;
+    padding: var(--space-s) var(--space-2xs);
+    text-decoration: none;
+    transition: background-color .25s;
+
+    &:hover { background: var(--color-surface-sunken); color: inherit; }
+  }
+
+  & .n {
+    grid-row: span 2;
+    font: 300 var(--step-2) / 1 var(--font-display);
+    color: var(--color-accent);
+    font-variant-numeric: lining-nums;
+    text-box: trim-both cap alphabetic;
+    transition: translate .3s var(--ease-out);
+  }
+  & a:hover .n { translate: .4rem 0; }
+
+  & h3 { font-size: var(--step-1); margin-block-end: .2rem; }
+  & p { font-size: var(--step--1); color: var(--color-text-muted); }
+
+  /* Last cell inverts by swapping the two semantic colours. */
+  & .series__end a {
+    background: var(--color-text);
+    color: var(--color-surface);
+    &:hover { background: var(--color-fill-accent); color: var(--color-on-fill); }
+    & :is(.n, p) { color: inherit; }
+  }
+
+  @container (width >= 40rem) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+
+    & li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+    & a {
+      grid-row: span 3;
+      grid-template-columns: none;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-xs);
+      padding: var(--space-m) var(--space-m) var(--space-l);
+    }
+    & .n { grid-row: auto; font-size: var(--step-3); margin-block-end: var(--space-2xs); }
+    & h3 { margin: 0; }
+  }
+
+  @media (forced-colors: active) {
+    gap: 0;
+    & li { border: 1px solid CanvasText; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      & li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    }
+  }
+}

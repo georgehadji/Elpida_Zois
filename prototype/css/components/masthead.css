@@ -1,0 +1,158 @@
+/* Skip link, sticky masthead and site navigation.
+   Mobile: the nav is a full-screen popover (Popover API, no JS), animated in and out
+   with @starting-style. From 900px it is an inline list. */
+.skip {
+  position: absolute;
+  inset-inline-start: var(--ui-gutter);
+  inset-block-start: -4rem;
+  z-index: 10;
+  padding: .6rem 1rem;
+  background: var(--color-text);
+  color: var(--color-surface);
+
+  &:focus { inset-block-start: .5rem; }
+}
+
+.masthead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 5;
+  background: var(--color-surface);
+  border-block-end: var(--ui-rule-strong);
+}
+
+.masthead__top {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-block: .3rem;
+  border-block-end: var(--ui-rule);
+  font-size: var(--step--1);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+
+  & span { display: none; }
+  & a { display: inline-flex; align-items: center; min-block-size: 24px; text-decoration: none; }
+
+  @media (width >= 640px) {
+    justify-content: space-between;
+    padding-block: .45rem;
+    & span { display: inline; }
+  }
+}
+
+.masthead__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding-block: .6rem;
+
+  @media (width >= 640px) { gap: var(--space-m); padding-block: .8rem; }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin-inline-end: auto;
+  min-block-size: var(--ui-tap);
+  text-decoration: none;
+  font: 500 var(--step-1) / 1 var(--font-display);
+
+  & img { inline-size: 32px; block-size: 32px; border-radius: 2px; }
+  @media (width >= 640px) { & img { inline-size: 36px; block-size: 36px; } }
+}
+
+:is(.menu-btn, .menu-close) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ui-tap);
+  padding-inline: 1rem;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+
+  @media (width >= 900px) { display: none; }
+}
+
+.menu-btn { background: none; border: var(--ui-rule-strong); }
+.menu-close { align-self: flex-start; background: var(--color-text); color: var(--color-surface); border: 0; }
+
+#site-nav {
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  border: 0;
+  padding: 5rem var(--ui-gutter) 2rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  flex-direction: column;
+  justify-content: space-between;
+  overscroll-behavior: contain;
+  opacity: 0;
+  translate: 0 -1rem;
+  transition:
+    opacity .3s var(--ease-out),
+    translate .3s var(--ease-out),
+    display .3s allow-discrete,
+    overlay .3s allow-discrete;
+
+  &:popover-open {
+    display: flex;
+    opacity: 1;
+    translate: 0;
+    @starting-style { opacity: 0; translate: 0 -1rem; }
+  }
+
+  & li { border-block-end: var(--ui-rule); }
+  & a {
+    display: block;
+    padding-block: .9rem;
+    text-decoration: none;
+    font: 300 var(--step-3) / 1.1 var(--font-display);
+    letter-spacing: -.01em;
+  }
+  & .nav-cta { color: var(--color-accent); }
+  & a[aria-current] { font-style: italic; }
+
+  @media (width >= 900px) {
+    display: block;
+    position: static;
+    inset: auto;
+    inline-size: auto;
+    block-size: auto;
+    padding: 0;
+    background: none;
+    overflow: visible;
+    opacity: 1;
+    translate: none;
+    transition: none;
+
+    & ul { display: flex; align-items: center; gap: clamp(1rem, 2.2vw, 2.25rem); }
+    & li { border: 0; }
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--ui-tap);
+      padding: 0;
+      font: 500 var(--step--1) / 1 var(--font-body);
+      font-style: normal;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      background: linear-gradient(currentColor, currentColor) 0 75% / 0 1px no-repeat;
+      transition: background-size .3s var(--ease-out);
+    }
+    & a:is(:hover, [aria-current]) { background-size: 100% 1px; }
+    & .nav-cta { background: none; box-shadow: inset 0 -2px var(--color-accent); }
+  }
+}
+
+/* Lock page scroll while the mobile menu is open: :has() instead of a JS class. */
+html:has(#site-nav:popover-open) { overflow: hidden; }

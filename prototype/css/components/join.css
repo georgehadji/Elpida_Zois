@@ -1,0 +1,40 @@
+/* «Γίνε μέλος»: statement + three numbered steps. */
+.join {
+  display: grid;
+  gap: var(--space-l);
+
+  @media (width >= 900px) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+.join__statement {
+  font: 300 var(--step-3) / 1.1 var(--font-display);
+  letter-spacing: -.015em;
+
+  & strong { font-weight: 500; font-style: italic; color: var(--color-accent); }
+}
+
+.steps {
+  counter-reset: step;
+  border-block-end: var(--ui-rule);
+
+  & li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.75em 1fr;
+    column-gap: var(--space-s);
+    padding-block: var(--space-m);
+    border-block-start: var(--ui-rule);
+
+    /* The <ol> already announces the order, so the visual number has empty alt text. */
+    &::before {
+      content: counter(step, decimal-leading-zero) / "";
+      grid-row: span 3;
+      font: 300 var(--step-2) / 1 var(--font-display);
+      color: var(--color-accent);
+    }
+  }
+
+  & h3 { font-size: var(--step-1); }
+  & p { margin-block-start: .3rem; color: var(--color-text-muted); }
+  & a { margin-block-start: var(--space-xs); justify-self: start; }
+}

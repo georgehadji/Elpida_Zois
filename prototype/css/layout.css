@@ -1,0 +1,37 @@
+/* Page structure. Every .wrap (and <main>) is a size container, so components
+   respond to the space they get (@container) instead of the viewport. */
+main { container-type: inline-size; }
+
+.wrap {
+  container-type: inline-size;
+  inline-size: min(100% - 2 * var(--ui-gutter), var(--ui-max));
+  margin-inline: auto;
+}
+
+.section { padding-block-start: var(--space-xl); }
+
+.section__head {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  column-gap: var(--space-s);
+  align-items: baseline;
+  border-block-start: var(--ui-rule-strong);
+  padding-block-start: var(--space-s);
+  margin-block-end: var(--space-l);
+
+  & h2 { font-size: var(--step-3); font-weight: 300; letter-spacing: -.015em; }
+
+  @container (width >= 40rem) {
+    grid-template-columns: 4rem 1fr;
+    column-gap: var(--space-m);
+  }
+}
+
+.section__num { font: italic 300 var(--step-2) / 1 var(--font-display); color: var(--color-accent); }
+
+.section__intro {
+  grid-column: 2;
+  max-inline-size: 46ch;
+  margin-block-start: var(--space-xs);
+  color: var(--color-text-muted);
+}

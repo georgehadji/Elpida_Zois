@@ -1,0 +1,30 @@
+/* Ελπίδα Ζωής — direction A «Τεύχος».
+   Entry stylesheet: declares the layer order, then pulls each file into its layer.
+   Layer order decides precedence, so specificity stays low and order-independent.
+   Production: a build step (Lightning CSS / Astro) inlines these imports into one file. */
+
+@layer reset, tokens, base, layout, components, utilities;
+
+@import url("reset.css") layer(reset);
+@import url("tokens.css") layer(tokens);
+@import url("base.css") layer(base);
+@import url("layout.css") layer(layout);
+
+@import url("components/typography.css") layer(components);
+@import url("components/buttons.css") layer(components);
+@import url("components/masthead.css") layer(components);
+@import url("components/hero.css") layer(components);
+@import url("components/feature.css") layer(components);
+@import url("components/series.css") layer(components);
+@import url("components/letter.css") layer(components);
+@import url("components/join.css") layer(components);
+@import url("components/docs.css") layer(components);
+@import url("components/newsletter.css") layer(components);
+@import url("components/footer.css") layer(components);
+@import url("components/article.css") layer(components);
+@import url("components/toc.css") layer(components);
+@import url("components/prose.css") layer(components);
+@import url("components/pager.css") layer(components);
+
+@import url("utilities.css") layer(utilities);
+@import url("print.css") layer(utilities) print;

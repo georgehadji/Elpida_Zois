@@ -1,0 +1,57 @@
+/* Element defaults. Zero-specificity selectors, so components never fight them. */
+@view-transition { navigation: auto; }
+
+html {
+  scroll-padding-block-start: var(--ui-sticky-offset);
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-inline-size: 320px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  accent-color: var(--color-fill-accent);
+  font: 400 var(--step-0) / 1.6 var(--font-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+:where(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+:where(p) { text-wrap: pretty; }
+
+:where(a) {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover { color: var(--color-accent); }
+}
+
+:focus-visible {
+  outline: 3px solid var(--ui-focus); /* resolves per section: dark bands get the light red */
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+::selection { background: var(--color-fill-accent); color: var(--color-on-fill); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  @view-transition { navigation: none; }
+}

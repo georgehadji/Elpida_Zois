@@ -1,0 +1,50 @@
+/* Site footer: a dark band like the newsletter, via color-scheme. */
+.footer {
+  color-scheme: dark;
+  padding-block: var(--space-l) var(--space-m);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  border-block-start: var(--ui-rule);
+  font-size: var(--step--1);
+
+  & h2 {
+    margin-block-end: var(--space-xs);
+    font: 600 var(--step--1) / 1 var(--font-body);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  & ul a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--ui-tap);
+    text-decoration: none;
+
+    @media (width >= 640px) { min-block-size: 32px; }
+  }
+  & a:hover { color: var(--color-text); text-decoration: underline; }
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--space-l);
+
+  @media (width >= 640px) {
+    grid-template-columns: 1fr 1fr;
+    & > :first-child { grid-column: 1 / -1; }
+  }
+  @media (width >= 900px) {
+    grid-template-columns: 2fr 2fr 1fr;
+    & > :first-child { grid-column: auto; }
+  }
+}
+
+.footer__brand { margin-block-end: var(--space-xs); font: 500 var(--step-2) / 1 var(--font-display); color: var(--color-text); }
+
+.footer__legal {
+  margin-block-start: var(--space-l);
+  padding-block-start: var(--space-s);
+  border-block-start: var(--ui-rule);
+  color: var(--color-placeholder);
+}

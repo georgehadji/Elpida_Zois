@@ -1,0 +1,12 @@
+/* Imported with the "print" media condition from main.css. */
+:root { color-scheme: light; }
+body { background: #fff; color: #000; font-size: 11pt; }
+
+:is(.masthead, .newsletter, .feature, .actions, .skip, .cta-band, .pager, .toc) { display: none !important; }
+.letter { background: none; }
+
+:is(a[href^="/"], a[href^="http"])::after {
+  content: " (" attr(href) ")";
+  font-size: .8em;
+  color: #555;
+}

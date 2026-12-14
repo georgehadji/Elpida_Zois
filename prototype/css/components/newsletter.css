@@ -1,0 +1,111 @@
+/* Newsletter band. color-scheme: dark flips every semantic token inside it
+   (text, borders, accent, focus ring), so the form needs no dark-specific overrides. */
+.newsletter {
+  color-scheme: dark;
+  margin-block-start: var(--space-xl);
+  padding-block: var(--space-xl);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+
+  & h2 { font-size: var(--step-3); font-weight: 300; letter-spacing: -.015em; }
+}
+
+.newsletter__grid {
+  display: grid;
+  gap: var(--space-l);
+
+  @media (width >= 900px) {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: end;
+  }
+}
+
+.nl-form {
+  & .field-label {
+    display: block;
+    margin-block-end: var(--space-2xs);
+    font-size: var(--step--1);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  /* State styling from the DOM itself, no JS classes: */
+  &:has(input[type="email"]:user-invalid) .field-label { color: var(--color-accent); }
+  &[aria-busy="true"] { cursor: progress; }
+}
+
+.nl-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+
+  & input {
+    inline-size: 100%;
+    min-block-size: 52px;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-block-end: var(--ui-rule-strong);
+    border-radius: 0;
+    font-size: max(16px, var(--step-1)); /* ≥ 16px stops iOS zooming on focus */
+    color: var(--color-text);
+
+    &::placeholder { color: var(--color-placeholder); }
+    &:focus-visible { outline: none; border-block-end-color: var(--ui-focus); box-shadow: 0 1px 0 var(--ui-focus); }
+    &:user-invalid { border-block-end-color: var(--color-accent); }
+  }
+
+  & button {
+    min-block-size: 52px;
+    padding-inline: 1.2rem;
+    background: var(--color-text);
+    color: var(--color-surface-sunken);
+    border: 0;
+    cursor: pointer;
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: background-color .2s, color .2s;
+
+    &:hover:not(:disabled) { background: var(--color-fill-accent); color: var(--color-on-fill); }
+    &:disabled { opacity: .55; cursor: progress; }
+    @media (forced-colors: active) { border: 1px solid ButtonText; }
+  }
+
+  @container (width >= 30rem) {
+    flex-direction: row;
+    gap: 0;
+    border-block-end: var(--ui-rule-strong);
+
+    & input { flex: 1; min-inline-size: 0; border-block-end: 0; }
+    & input:focus-visible { box-shadow: none; }
+    &:has(input:focus-visible) { border-block-end-color: var(--ui-focus); box-shadow: 0 1px 0 var(--ui-focus); }
+  }
+}
+
+.consent {
+  display: flex;
+  gap: .7rem;
+  align-items: flex-start;
+  min-block-size: var(--ui-tap);
+  margin-block-start: var(--space-s);
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+  cursor: pointer;
+
+  & input { flex: none; inline-size: 1.35rem; block-size: 1.35rem; margin: .1rem 0 0; cursor: pointer; }
+  &:has(:checked) { color: var(--color-text); }
+}
+
+.turnstile { margin-block-start: var(--space-s); min-block-size: 65px; }
+
+.form-status {
+  min-block-size: 1.6em;
+  margin-block-start: var(--space-s);
+  font-size: var(--step--1);
+
+  &[data-state="ok"] { color: var(--color-success); }
+  &[data-state="error"] { color: var(--color-accent); }
+}

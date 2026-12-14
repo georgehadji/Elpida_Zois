@@ -1,0 +1,128 @@
+/* Long-form text and the blocks that live inside it.
+   .prose is a size container, so the fact box and the groups grid respond to the column width.
+   @scope stops the prose typography at the embedded blocks (donut scope),
+   so a link or heading inside the fact box or table is not restyled as body text. */
+.prose {
+  container-type: inline-size;
+  max-inline-size: var(--ui-measure);
+  font-size: var(--step-0);
+  line-height: 1.7;
+
+  & > * + * { margin-block-start: var(--space-s); }
+
+  @media (width >= 900px) { font-size: var(--step-1); line-height: 1.65; }
+}
+
+@scope (.prose) to (.facts, .table-figure, .pullquote, .groups) {
+  h2 {
+    margin-block-start: var(--space-l);
+    font-size: var(--step-2);
+    font-weight: 400;
+    letter-spacing: -.01em;
+    scroll-margin-block-start: 6rem;
+  }
+  h2 + p { margin-block-start: var(--space-xs); }
+  dfn { font-style: italic; }
+  strong { font-weight: 600; }
+  a { color: var(--color-accent); }
+}
+
+/* Fact box */
+.facts {
+  margin-block: var(--space-l) !important;
+  padding: var(--space-m);
+  background: var(--color-surface-sunken);
+  border-block-start: 3px solid var(--color-accent);
+
+  & dl { display: grid; gap: var(--space-s); margin-block-start: var(--space-s); }
+  & dl div { display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--space-s); align-items: baseline; }
+  & dt { font: 300 var(--step-2) / 1 var(--font-display); color: var(--color-accent); font-variant-numeric: lining-nums; }
+  & dd { font-size: var(--step--1); line-height: 1.5; }
+
+  @container (width >= 30rem) {
+    & dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    & dl div { grid-template-columns: 1fr; gap: .4rem; }
+  }
+}
+
+.facts__title { font-size: var(--step--1); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Table: scrolls inside its own box when the column is narrow. */
+.table-figure {
+  margin-block: var(--space-l) !important;
+
+  & table { inline-size: 100%; min-inline-size: 26rem; font-size: var(--step--1); font-variant-numeric: lining-nums; }
+  & thead th {
+    padding: 0 1rem var(--space-xs) 0;
+    border-block-end: var(--ui-rule-strong);
+    text-align: start;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  & tbody :is(th, td) { padding-block: .9rem; padding-inline: 0 1rem; border-block-end: var(--ui-rule); }
+  & tbody th { text-align: start; font: 500 var(--step-1) / 1 var(--font-display); color: var(--color-accent); }
+
+  & figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem var(--space-s);
+    padding-block-start: var(--space-xs);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+
+    & span { font-weight: 600; color: var(--color-text); letter-spacing: .06em; text-transform: uppercase; }
+  }
+}
+
+.table-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+
+/* Pull quote: breaks out of the text column on wide pages. */
+.pullquote {
+  margin-block: var(--space-l) !important;
+  padding-block: var(--space-m);
+  border-block: var(--ui-rule-strong);
+
+  & p { font: italic 300 var(--step-3) / 1.15 var(--font-display); letter-spacing: -.01em; text-wrap: balance; }
+
+  @media (width >= 1200px) { margin-inline-end: -12%; }
+}
+
+/* The eight blood groups: 4 × 2, or one row of 8 when the column allows. */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-border);
+  border: var(--ui-rule);
+
+  & li {
+    padding-block: var(--space-s);
+    background: var(--color-surface);
+    text-align: center;
+    font: 400 var(--step-2) / 1 var(--font-display);
+    font-variant-numeric: lining-nums;
+  }
+  & li:nth-child(odd) { color: var(--color-accent); }
+
+  @container (width >= 34rem) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  @media (forced-colors: active) {
+    gap: 0;
+    & li { border: 1px solid CanvasText; }
+  }
+}
+
+.next-hint { margin-block-start: var(--space-m) !important; color: var(--color-text-muted); }
+
+.article__foot {
+  display: grid;
+  gap: var(--space-s);
+  margin-block-start: var(--space-l) !important;
+  padding-block-start: var(--space-s);
+  border-block-start: var(--ui-rule);
+
+  & .link-arrow { justify-self: start; font-size: var(--step-0); }
+}
+
+.source { font-size: var(--step--1); line-height: 1.5; color: var(--color-text-muted); }

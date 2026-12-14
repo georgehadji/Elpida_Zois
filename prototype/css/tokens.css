@@ -1,0 +1,69 @@
+/* Design tokens in three tiers. Components use tiers 2 and 3 only.
+   Colours use light-dark(): a section that sets color-scheme: dark (newsletter, footer)
+   flips every semantic colour inside it with no extra rules. */
+:root {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords; /* lets height animate to auto (see toc.css) */
+
+  /* ── Tier 1: literal values ── */
+  --cream-50: #F6F1EA;
+  --cream-100: #EDE5DA;
+  --cream-300: #D9CFC2;
+  --stone-500: #8F857E;
+  --stone-700: #5B504A;
+  --ink-700: #3A332F;
+  --ink-800: #2A2421;
+  --ink-900: #1E1A18;
+  --red-300: #FF8A8F;
+  --red-600: #B3141B;
+  --red-700: #8E0F15;
+  --green-300: #9BE3A8;
+  --green-700: #1F6B33;
+
+  --font-serif: "Noto Serif Display", Georgia, "Times New Roman", serif;
+  --font-sans: Commissioner, "Segoe UI", system-ui, sans-serif;
+
+  /* ── Tier 2: semantic ── */
+  --color-surface: light-dark(var(--cream-50), var(--ink-800));
+  --color-surface-sunken: light-dark(var(--cream-100), var(--ink-900));
+  --color-text: light-dark(var(--ink-900), var(--cream-100));
+  --color-text-muted: light-dark(var(--stone-700), var(--cream-300));  /* ≥ 7:1 on surface */
+  --color-placeholder: var(--stone-500);
+  --color-border: light-dark(var(--cream-300), var(--ink-700));
+  --color-border-strong: light-dark(var(--ink-900), var(--cream-100));
+  --color-accent: light-dark(var(--red-600), var(--red-300));         /* text and lines */
+  --color-success: light-dark(var(--green-700), var(--green-300));
+  --color-fill-accent: var(--red-600);                                 /* red fills keep the brand red */
+  --color-fill-accent-hover: var(--red-700);
+  --color-on-fill: var(--cream-50);
+  --color-on-light: var(--ink-900);
+
+  --font-display: var(--font-serif);
+  --font-body: var(--font-sans);
+
+  /* perfect fourth (1.333), fluid 320 → 1440 px */
+  --step--1: clamp(.83rem, .8rem + .12vw, .9rem);
+  --step-0: clamp(1.06rem, 1rem + .25vw, 1.19rem);
+  --step-1: clamp(1.3rem, 1.18rem + .5vw, 1.58rem);
+  --step-2: clamp(1.6rem, 1.4rem + 1.1vw, 2.37rem);
+  --step-3: clamp(2rem, 1.6rem + 2.3vw, 3.55rem);
+  --step-4: clamp(2.6rem, 1.8rem + 4.6vw, 6.3rem);
+
+  --space-2xs: .5rem;
+  --space-xs: .75rem;
+  --space-s: 1rem;
+  --space-m: clamp(1.25rem, 1.1rem + .8vw, 2rem);
+  --space-l: clamp(2rem, 1.6rem + 2vw, 4rem);
+  --space-xl: clamp(3rem, 2.4rem + 4vw, 7rem);
+
+  /* ── Tier 3: UI ── */
+  --ui-rule: 1px solid var(--color-border);
+  --ui-rule-strong: 1px solid var(--color-border-strong);
+  --ui-focus: var(--color-accent);
+  --ui-tap: 44px;
+  --ui-gutter: clamp(1.125rem, .5rem + 3.5vw, 4rem);
+  --ui-max: 84rem;
+  --ui-measure: 64ch;
+  --ui-sticky-offset: 5.5rem;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
