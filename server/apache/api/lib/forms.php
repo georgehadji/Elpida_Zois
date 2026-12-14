@@ -7,7 +7,8 @@
 // Data and secrets live in public_html/.elpida-data. The host's open_basedir keeps PHP inside
 // public_html, so the folder cannot sit next to it. It is still never served: the root .htaccess
 // refuses every dot-path, and dataDir() puts a deny-all .htaccess inside it as a second lock.
-//   .elpida-data/config.php  returns ['turnstile_secret' => '...', 'contact_to' => '...']
+//   .elpida-data/config.php  returns ['turnstile_secret' => '...', 'contact_to' => '...',
+//                             'brevo_api_key' => '...', 'brevo_list_id' => 2, 'brevo_doi_template_id' => 1]
 //                             (create it by hand, never commit it)
 //   .elpida-data/subscribers/<sha256>.json, .elpida-data/ratelimit/<sha256>, .elpida-data/messages/,
 //   .elpida-data/errors.log (server errors, no form data)
@@ -133,6 +134,14 @@ function verifyTurnstile(string $token, string $ip, string $action): bool {
         && ($out['hostname'] ?? '') === parse_url(ALLOWED_ORIGIN, PHP_URL_HOST);
 }
 
+/** Message only, never form data. Also written to .elpida-data/errors.log, which File Manager can open:
+ *  the host's PHP error log is not visible there. */
+function logError(string $message): void {
+    $line = gmdate('c') . ' ' . $message;
+    error_log($line);
+    @file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/.elpida-data/errors.log', $line . "\n", FILE_APPEND | LOCK_EX);
+}
+
 /** Runs one form endpoint: request guards, field checks, bot check, then $handle. */
 function handleForm(array $schema, callable $handle): void {
     try {
@@ -145,11 +154,7 @@ function handleForm(array $schema, callable $handle): void {
         $handle(array_map('trim', array_intersect_key($_POST, $schema['fields'])));
         answer(200);
     } catch (Throwable $e) {
-        // Message only, no form data. Also written to .elpida-data/errors.log, which File Manager can open:
-        // the host's PHP error log is not visible there.
-        $line = gmdate('c') . ' ' . $schema['action'] . ': ' . $e->getMessage();
-        error_log($line);
-        @file_put_contents($_SERVER['DOCUMENT_ROOT'] . '/.elpida-data/errors.log', $line . "\n", FILE_APPEND | LOCK_EX);
+        logError($schema['action'] . ': ' . $e->getMessage());
         answer(500, ['ok' => false]);
     }
 }
