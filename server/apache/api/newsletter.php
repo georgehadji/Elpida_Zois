@@ -3,9 +3,12 @@
 // same checks in the same order (cheap first, network last) and the same JSON answers.
 // Keep the rules in step with shared/forms/core.js and shared/forms/newsletter.js.
 //
-// Data and secrets live OUTSIDE the web root, in ../elpida-data next to public_html:
-//   elpida-data/config.php  returns ['turnstile_secret' => '...']   (create it by hand, never commit it)
-//   elpida-data/subscribers/<sha256>.json, elpida-data/ratelimit/<sha256>
+// Data and secrets live in public_html/.elpida-data. The host's open_basedir keeps PHP inside
+// public_html, so the folder cannot sit next to it. It is still never served: the root .htaccess
+// refuses every dot-path, and dataDir() puts a deny-all .htaccess inside it as a second lock.
+//   .elpida-data/config.php  returns ['turnstile_secret' => '...']   (create it by hand, never commit it)
+//   .elpida-data/subscribers/<sha256>.json, .elpida-data/ratelimit/<sha256>
+// Redeploys must keep this folder: it holds the subscribers.
 declare(strict_types=1);
 
 const ALLOWED_ORIGIN = 'https://elpidazois.com';
@@ -20,7 +23,7 @@ const HONEYPOTS = ['nl_ref', 'nl_extra', 'nl_note'];
 const SYSTEM_FIELDS = ['ts', 'cf-turnstile-response'];
 const EMAIL_RE = '/^[^\s@<>()[\]\\\\,;:"]{1,64}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i';
 
-// Runs on PHP 7.4+: shared hosts often default to an older PHP than the latest.
+// Runs on PHP 7.1+ (no arrow functions): shared hosts often default to an older PHP than the latest.
 function answer(int $status, ?array $body = null, array $headers = []): void { // always exits
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
@@ -34,8 +37,10 @@ function answer(int $status, ?array $body = null, array $headers = []): void { /
 }
 
 function dataDir(string $sub = ''): string {
-    $dir = dirname($_SERVER['DOCUMENT_ROOT']) . '/elpida-data' . ($sub === '' ? '' : "/$sub");
+    $base = $_SERVER['DOCUMENT_ROOT'] . '/.elpida-data';
+    $dir = $base . ($sub === '' ? '' : "/$sub");
     if (!is_dir($dir) && !mkdir($dir, 0700, true) && !is_dir($dir)) throw new RuntimeException('no data dir');
+    if (!is_file("$base/.htaccess")) file_put_contents("$base/.htaccess", "Require all denied\n");
     return $dir;
 }
 
@@ -66,8 +71,8 @@ function checkSubmission(array $post): string {
     if (!ctype_digit($ts) || $age < MIN_FILL_MS || $age > MAX_FILL_MS) return 'bot';
 
     $rules = [
-        'email' => fn (string $v) => strlen($v) <= 254 && !preg_match('/[\r\n\0]/', $v) && preg_match(EMAIL_RE, $v) === 1,
-        'checked' => fn (string $v) => $v === 'on',
+        'email' => function (string $v) { return strlen($v) <= 254 && !preg_match('/[\r\n\0]/', $v) && preg_match(EMAIL_RE, $v) === 1; },
+        'checked' => function (string $v) { return $v === 'on'; },
     ];
     foreach (FIELDS as $name => $rule) {
         if (!isset($post[$name]) || !$rules[$rule](trim($post[$name]))) return 'invalid';
