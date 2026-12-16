@@ -45,4 +45,9 @@
   padding-block-start: var(--space-s);
   border-block-start: var(--ui-rule);
   color: var(--color-placeholder);
+  /* Copyright left, site credit right; stacked when there is no room. */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-m);
 }
