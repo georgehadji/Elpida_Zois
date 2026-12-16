@@ -1,0 +1,1 @@
+function e(e){let t=e.querySelector(`#site-nav`);t&&t.addEventListener(`focusout`,e=>{let n=e.relatedTarget;!n||t.contains(n)||n.closest(`[popovertarget="site-nav"]`)||t.matches(`:popover-open`)&&t.hidePopover()})}export{e as mount};
