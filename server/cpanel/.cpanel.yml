@@ -1,0 +1,9 @@
+---
+# cPanel > Git Version Control runs these tasks on "Deploy HEAD Commit".
+# This file sits at the root of the `production` branch, which .github/workflows/deploy.yml
+# fills with the built site in site/. It copies over public_html and deletes nothing, so
+# public_html/.elpida-data (secrets, saved messages) is never touched.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/elpidazcom/public_html/
+    - /bin/cp -R site/. $DEPLOYPATH

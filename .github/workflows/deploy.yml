@@ -1,0 +1,52 @@
+# Build the site and publish it to the `production` branch, which cPanel > Git Version Control
+# clones. On the server: Update from Remote, then Deploy HEAD Commit; the branch's .cpanel.yml
+# (from server/cpanel/) copies site/ over public_html. The server needs no Node, Python or SSH.
+name: Build production branch
+
+on:
+  push:
+    branches: [design-refresh]
+  workflow_dispatch:
+
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+permissions:
+  contents: write # push the production branch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # scripts/package-apache.mjs calls `python` to write the tar.gz.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run package:apache
+
+      - name: Lay out the branch
+        run: |
+          mkdir -p branch
+          cp -R deploy/public_html branch/site
+          cp server/cpanel/.cpanel.yml branch/
+
+      # Commits on top of the branch's history (no force push), so cPanel's pull always fast-forwards.
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: production
+          publish_dir: ./branch
+          enable_jekyll: true # no .nojekyll file: this branch is not a Pages site
+          full_commit_message: Build ${{ github.sha }}
