@@ -5,7 +5,7 @@ name: Build production branch
 
 on:
   push:
-    branches: [design-refresh]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
